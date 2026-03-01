@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment History · Pavan Tea</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #F5F7FA;
+            padding: 30px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        .header h1 {
+            font-size: 28px;
+            color: #2C3E50;
+        }
+        .header h1 i {
+            color: #2B6F4B;
+            margin-right: 10px;
+        }
+        .header-badge {
+            background: #2B6F4B;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .header-badge i {
+            color: #FFD700;
+        }
+        .user-info {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.03);
+            flex-wrap: wrap;
+        }
+        .user-avatar {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #2B6F4B, #1E4F36);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+        }
+        .user-details h3 {
+            font-size: 1.2rem;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        .user-details p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        .view-badge {
+            margin-left: auto;
+            background: #F8F9FA;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .view-badge i {
+            color: #2B6F4B;
+        }
+        .table-container {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.05);
+            overflow-x: auto;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 800px;
+        }
+        th {
+            text-align: left;
+            padding: 15px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: #7F8C8D;
+            border-bottom: 2px solid #F8F9FA;
+        }
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #F8F9FA;
+            color: #2C3E50;
+        }
+        .status-badge {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            display: inline-block;
+        }
+        .status-SUCCESS {
+            background: #E8F8F0;
+            color: #27AE60;
+        }
+        .status-PENDING {
+            background: #FEF5E7;
+            color: #F39C12;
+        }
+        .status-FAILED {
+            background: #FEE9E7;
+            color: #E74C3C;
+        }
+        .view-btn {
+            padding: 6px 12px;
+            background: #2B6F4B;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 12px;
+            display: inline-block;
+            transition: all 0.3s;
+        }
+        .view-btn:hover {
+            background: #1E4F36;
+            transform: translateY(-2px);
+        }
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+        }
+        .empty-state i {
+            font-size: 60px;
+            color: #2B6F4B;
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+        .empty-state p {
+            font-size: 18px;
+            color: #666;
+            margin-bottom: 20px;
+        }
+        .btn-shop {
+            background: #2B6F4B;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 25px;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s;
+        }
+        .btn-shop:hover {
+            background: #1E4F36;
+            transform: translateY(-2px);
+        }
+        .back-link {
+            color: #2B6F4B;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        .back-link:hover {
+            transform: translateX(-5px);
+            color: #1E4F36;
+        }
+        @media (max-width: 768px) {
+            body {
+                padding: 15px;
+            }
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .user-info {
+                flex-direction: column;
+                text-align: center;
+            }
+            .view-badge {
+                margin-left: 0;
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1><i class="fas fa-credit-card"></i>Payment History</h1>
+            <div class="header-badge">
+                <i class="fas fa-clock"></i>
+                <span th:text="${#dates.format(#dates.createNow(), 'dd MMM yyyy')}">16 Feb 2026</span>
+            </div>
+        </div>
+
+        <!-- 🔥 User Info Section (if user exists) -->
+        <div class="user-info" th:if="${user != null}">
+            <div class="user-avatar">
+                <i class="fas fa-user"></i>
+            </div>
+            <div class="user-details">
+                <h3 th:text="${user.uname}">User Name</h3>
+                <p th:text="${user.uemail}">user@example.com</p>
+            </div>
+            <div class="view-badge">
+                <i class="fas" th:classappend="${adminView != null and adminView ? 'fa-crown' : 'fa-user'}"></i>
+                <span th:text="${adminView != null and adminView ? 'Admin View' : 'My History'}">My History</span>
+            </div>
+        </div>
+
+        <div style="margin-bottom: 20px;">
+            <a href="/user/dashboard" class="back-link">
+                <i class="fas fa-arrow-left"></i> Back to Dashboard
+            </a>
+        </div>
+        
+        <div class="table-container">
+            <!-- Empty State -->
+            <div th:if="${transactions == null or #lists.isEmpty(transactions)}" class="empty-state">
+                <i class="fas fa-credit-card"></i>
+                <p>No payment transactions found</p>
+                <a href="/user/products" class="btn-shop">
+                    <i class="fas fa-leaf"></i> Shop Now
+                </a>
+            </div>
+
+            <!-- Transactions Table -->
+            <div th:unless="${transactions == null or #lists.isEmpty(transactions)}">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th th:if="${adminView != null and adminView}">User ID</th>
+                            <th>Transaction ID</th>
+                            <th>Product</th>
+                            <th>Amount</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="txn : ${transactions}">
+                            <td><strong th:text="${txn.orderId}">ORD123</strong></td>
+                            
+                            <!-- Show User ID column only in admin view -->
+                            <td th:if="${adminView != null and adminView}">
+                                <span th:text="${txn.userId != null ? 'User #' + txn.userId : 'Guest'}">User #1</span>
+                            </td>
+                            
+                            <td th:text="${txn.transactionId != null ? txn.transactionId : 'N/A'}">TXN123</td>
+                            <td th:text="${txn.productName}">Green Tea</td>
+                            <td><strong style="color: #2B6F4B;" th:text="'₹' + ${txn.amount}">₹499</strong></td>
+                            <!-- 🔥 FIXED: #temporals → #dates -->
+                            <td th:text="${#dates.format(txn.createdAt, 'dd MMM yyyy, hh:mm a')}">13 Feb 2026, 02:30 PM</td>
+                            <td>
+                                <span class="status-badge" th:classappend="'status-' + ${txn.status}" 
+                                      th:text="${txn.status}">SUCCESS</span>
+                            </td>
+                            <td>
+                                <a th:href="@{'/payment/success/' + ${txn.orderId}}" class="view-btn">
+                                    <i class="fas fa-eye"></i> View
+                                </a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div style="text-align: center; margin-top: 30px; color: #7F8C8D; font-size: 12px;">
+            <p>© 2026 Pavan Tea · Secure Payment Records</p>
+        </div>
+    </div>
+</body>
+</html>

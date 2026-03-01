@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pavan Tea : Update User</title>
+    
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+    
+    <!-- CSS Files -->
+    <link rel="stylesheet" th:href="@{/css/Navigation.css}" />
+    <link rel="stylesheet" th:href="@{/css/Update_User.css}" />
+    
+    <!-- Meta for cache disable -->
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+</head>
+
+<body>
+
+    <!-- Navigation Fragment -->
+    <nav th:replace="~{Navigation::navbar()}"></nav>
+    <th:block th:replace="~{Navigation::navbar-script}"></th:block>
+
+    <!-- Decorative Tea Leaves Background -->
+    <div class="tea-leaf-bg">
+        <i class="fas fa-leaf leaf leaf-1"></i>
+        <i class="fas fa-leaf leaf leaf-2"></i>
+        <i class="fas fa-leaf leaf leaf-3"></i>
+    </div>
+
+    <!-- Main Update User Container -->
+    <div class="update-user-container">
+
+        <!-- ===== HEADER WITH BACK BUTTON - REDIRECT TO ADMIN DASHBOARD ===== -->
+        <div class="page-header">
+            <a th:href="@{/admin/services}" class="back-btn">
+                <i class="fas fa-arrow-left"></i>
+                <span>Back to Admin Dashboard</span>
+            </a>
+            <div class="brand-badge">
+                <i class="fas fa-leaf"></i>
+                <span>Pavan Tea</span>
+            </div>
+        </div>
+
+        <!-- ===== UPDATE USER CARD ===== -->
+        <div class="update-user-card">
+            
+            <!-- Card Header -->
+            <div class="card-header">
+                <div class="header-icon">
+                    <i class="fas fa-user-edit"></i>
+                </div>
+                <div class="header-title">
+                    <h1>Update User</h1>
+                    <p>Modify customer account details</p>
+                </div>
+                <div class="header-badge">
+                    <span class="badge">Admin Access</span>
+                </div>
+            </div>
+
+            <!-- ===== SUCCESS MESSAGE - SHOW AFTER UPDATE ===== -->
+            <div th:if="${param.success != null}" class="alert-message success" id="successMessage">
+                <i class="fas fa-check-circle"></i>
+                <span>User updated successfully! Redirecting...</span>
+            </div>
+
+            <!-- ===== ERROR MESSAGE - IF ANY ===== -->
+            <div th:if="${error != null}" class="alert-message error">
+                <i class="fas fa-exclamation-circle"></i>
+                <span th:text="${error}">Error updating user</span>
+            </div>
+
+            <!-- ===== UPDATE USER FORM ===== -->
+            <form th:action="@{'/updatingUser/' + ${user.uId}}" 
+                  th:object="${user}" 
+                  method="post"
+                  class="update-user-form"
+                  id="updateUserForm">
+                
+                <!-- Hidden User ID -->
+                <input type="hidden" name="uId" th:value="${user.uId}" />
+                
+                <!-- User ID Display (Read Only) -->
+                <div class="form-group">
+                    <label>
+                        <i class="fas fa-id-card"></i>
+                        <span>User ID</span>
+                    </label>
+                    <div class="input-wrapper readonly">
+                        <input type="text" 
+                               th:value="${user.uId}" 
+                               readonly 
+                               disabled
+                               class="readonly-input">
+                        <span class="input-badge">Read Only</span>
+                    </div>
+                    <span class="helper-text">User ID cannot be changed</span>
+                </div>
+
+                <!-- User Name -->
+                <div class="form-group">
+                    <label for="uname">
+                        <i class="fas fa-user"></i>
+                        <span>Full Name</span>
+                        <span class="required">*</span>
+                    </label>
+                    <div class="input-wrapper">
+                        <input type="text" 
+                               id="uname" 
+                               name="uname" 
+                               th:value="${user.uname}" 
+                               placeholder="Enter customer full name"
+                               required
+                               minlength="3">
+                        <i class="fas fa-check-circle input-icon success-icon"></i>
+                    </div>
+                    <span class="helper-text">Minimum 3 characters required</span>
+                </div>
+
+                <!-- User Email -->
+                <div class="form-group">
+                    <label for="uemail">
+                        <i class="fas fa-envelope"></i>
+                        <span>Email Address</span>
+                        <span class="required">*</span>
+                    </label>
+                    <div class="input-wrapper">
+                        <input type="email" 
+                               id="uemail" 
+                               name="uemail" 
+                               th:value="${user.uemail}" 
+                               placeholder="customer@example.com"
+                               required>
+                        <i class="fas fa-check-circle input-icon success-icon"></i>
+                    </div>
+                    <span class="helper-text">Valid email address required</span>
+                </div>
+
+                <!-- User Phone Number -->
+                <div class="form-group">
+                    <label for="unumber">
+                        <i class="fas fa-phone-alt"></i>
+                        <span>Phone Number</span>
+                        <span class="required">*</span>
+                    </label>
+                    <div class="input-wrapper phone-wrapper">
+                        <span class="country-code">+91</span>
+                        <input type="tel" 
+                               id="unumber" 
+                               name="unumber" 
+                               th:value="${user.unumber}" 
+                               placeholder="9876543210"
+                               pattern="[0-9]{10}"
+                               maxlength="10"
+                               required>
+                        <i class="fas fa-check-circle input-icon success-icon"></i>
+                    </div>
+                    <span class="helper-text">10-digit mobile number without country code</span>
+                </div>
+
+                <!-- Password Info Card -->
+                <div class="password-info-card">
+                    <div class="info-icon">
+                        <i class="fas fa-info-circle"></i>
+                    </div>
+                    <div class="info-content">
+                        <h4>Password Security</h4>
+                        <p>Password cannot be changed from this page. User can reset password from login page.</p>
+                    </div>
+                </div>
+
+                <!-- Form Actions -->
+                <div class="form-actions">
+                    <button type="submit" class="submit-btn" id="submitBtn">
+                        <i class="fas fa-save"></i>
+                        <span>Update User</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                    <a th:href="@{/admin/services}" class="cancel-btn">
+                        <i class="fas fa-times"></i>
+                        <span>Cancel</span>
+                    </a>
+                </div>
+
+            </form>
+
+            <!-- Quick Tips -->
+            <div class="quick-tips">
+                <div class="tips-header">
+                    <i class="fas fa-lightbulb"></i>
+                    <span>Update Tips</span>
+                </div>
+                <ul class="tips-list">
+                    <li><i class="fas fa-check-circle"></i> User ID cannot be changed</li>
+                    <li><i class="fas fa-check-circle"></i> Verify email address before updating</li>
+                    <li><i class="fas fa-check-circle"></i> Phone number must be 10 digits</li>
+                    <li><i class="fas fa-check-circle"></i> Changes will reflect immediately</li>
+                </ul>
+            </div>
+
+        </div>
+
+        <!-- Footer -->
+        <div class="page-footer">
+            <p>© 2024 Pavan Tea - Admin Panel</p>
+            <div class="footer-links">
+                <a th:href="@{/admin/services}" class="footer-link">
+                    <i class="fas fa-tachometer-alt"></i> Admin Dashboard
+                </a>
+                <span class="separator">•</span>
+                <a href="#" class="footer-link">Privacy Policy</a>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- JavaScript for Form Validation and Redirect -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            
+            // ===== FORM ELEMENTS =====
+            const form = document.querySelector('.update-user-form');
+            const nameInput = document.getElementById('uname');
+            const emailInput = document.getElementById('uemail');
+            const phoneInput = document.getElementById('unumber');
+            const submitBtn = document.getElementById('submitBtn');
+            
+            // ===== SUCCESS MESSAGE - AUTO REDIRECT =====
+            const successMessage = document.getElementById('successMessage');
+            if (successMessage) {
+                console.log('Update successful! Redirecting to admin dashboard...');
+                
+                // Auto redirect after 2 seconds
+                setTimeout(function() {
+                    window.location.href = '/admin/services';
+                }, 2000);
+                
+                // Show countdown
+                let seconds = 2;
+                const countdown = setInterval(function() {
+                    seconds--;
+                    if (seconds > 0) {
+                        successMessage.innerHTML = `<i class="fas fa-check-circle"></i>
+                                                   <span>User updated successfully! Redirecting in ${seconds} seconds...</span>`;
+                    }
+                    if (seconds <= 0) {
+                        clearInterval(countdown);
+                    }
+                }, 1000);
+            }
+            
+            // ===== REAL-TIME VALIDATION =====
+            
+            // Validate Name
+            function validateName() {
+                const wrapper = nameInput.closest('.input-wrapper');
+                const icon = wrapper.querySelector('.success-icon');
+                
+                if (nameInput.value.length >= 3) {
+                    nameInput.style.borderColor = '#27ae60';
+                    if (icon) icon.style.opacity = '1';
+                    return true;
+                } else {
+                    nameInput.style.borderColor = nameInput.value.length > 0 ? '#e74c3c' : '#e2e8e2';
+                    if (icon) icon.style.opacity = '0';
+                    return false;
+                }
+            }
+            
+            // Validate Email
+            function validateEmail() {
+                const wrapper = emailInput.closest('.input-wrapper');
+                const icon = wrapper.querySelector('.success-icon');
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                
+                if (emailRegex.test(emailInput.value)) {
+                    emailInput.style.borderColor = '#27ae60';
+                    if (icon) icon.style.opacity = '1';
+                    return true;
+                } else {
+                    emailInput.style.borderColor = emailInput.value.length > 0 ? '#e74c3c' : '#e2e8e2';
+                    if (icon) icon.style.opacity = '0';
+                    return false;
+                }
+            }
+            
+            // Validate Phone
+            function validatePhone() {
+                const phoneRegex = /^[0-9]{10}$/;
+                
+                if (phoneRegex.test(phoneInput.value)) {
+                    phoneInput.style.borderColor = '#27ae60';
+                    return true;
+                } else {
+                    phoneInput.style.borderColor = phoneInput.value.length > 0 ? '#e74c3c' : '#e2e8e2';
+                    return false;
+                }
+            }
+            
+            // Add event listeners
+            if (nameInput) {
+                nameInput.addEventListener('input', validateName);
+                nameInput.addEventListener('blur', validateName);
+            }
+            
+            if (emailInput) {
+                emailInput.addEventListener('input', validateEmail);
+                emailInput.addEventListener('blur', validateEmail);
+            }
+            
+            if (phoneInput) {
+                phoneInput.addEventListener('input', validatePhone);
+                phoneInput.addEventListener('blur', validatePhone);
+                
+                // Auto-format phone number
+                phoneInput.addEventListener('input', function(e) {
+                    this.value = this.value.replace(/[^0-9]/g, '').slice(0, 10);
+                });
+            }
+            
+            // Initial validation
+            if (nameInput) validateName();
+            if (emailInput) validateEmail();
+            if (phoneInput) validatePhone();
+            
+            // Form submission validation
+            if (form) {
+                form.addEventListener('submit', function(e) {
+                    const isNameValid = nameInput ? validateName() : true;
+                    const isEmailValid = emailInput ? validateEmail() : true;
+                    const isPhoneValid = phoneInput ? validatePhone() : true;
+                    
+                    if (!isNameValid || !isEmailValid || !isPhoneValid) {
+                        e.preventDefault();
+                        
+                        let errorMessage = 'Please fix the following errors: ';
+                        if (!isNameValid) errorMessage += '• Name ';
+                        if (!isEmailValid) errorMessage += '• Email ';
+                        if (!isPhoneValid) errorMessage += '• Phone ';
+                        
+                        const errorDiv = document.createElement('div');
+                        errorDiv.className = 'alert-message error';
+                        errorDiv.innerHTML = '<i class="fas fa-exclamation-circle"></i><span>' + errorMessage + '</span>';
+                        
+                        const existingAlert = document.querySelector('.alert-message.error');
+                        if (existingAlert) existingAlert.remove();
+                        
+                        form.insertAdjacentElement('beforebegin', errorDiv);
+                        
+                        setTimeout(() => errorDiv.remove(), 5000);
+                    } else {
+                        // Show loading state on button
+                        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i><span>Updating...</span><i class="fas fa-arrow-right"></i>';
+                        submitBtn.disabled = true;
+                    }
+                });
+            }
+            
+            // ===== ACTIVE LINK HIGHLIGHTING =====
+            const currentPath = window.location.pathname;
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                const href = link.getAttribute('href');
+                if (href && currentPath.includes('/admin')) {
+                    link.classList.add('active');
+                }
+            });
+            
+            console.log('Update User page loaded with validation and redirect functionality');
+        });
+    </script>
+
+</body>
+
+</html>

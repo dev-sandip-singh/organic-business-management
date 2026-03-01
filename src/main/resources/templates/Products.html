@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TEA : PRODUCTS</title>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    
+    <!-- CSS Files -->
+    <link rel="stylesheet" th:href="@{/css/Navigation.css}" />
+    <link rel="stylesheet" th:href="@{/css/Products.css}" />
+    
+    <!-- 🔥 CRITICAL: Disable cache for images -->
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+</head>
+
+<body>
+
+    <!-- Navigation Fragment -->
+    <nav th:replace="~{Navigation::navbar()}"></nav>
+    <th:block th:replace="~{Navigation::navbar-script}"></th:block>
+
+    <!-- Products Hero Section -->
+    <section class="products-hero">
+        <div class="hero-content">
+            <h1>Our <span class="highlight">Organic</span> Teas</h1>
+            <p>Fresh from garden • 100% Certified Organic</p>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products-section">
+        <div class="container">
+
+            <!-- Header with count -->
+            <div class="section-header">
+                <h2>
+                    <i class="fas fa-leaf"></i> 
+                    All Products 
+                    <span th:if="${not #lists.isEmpty(products)}" class="product-count">
+                        ([[${#lists.size(products)}]] items)
+                    </span>
+                </h2>
+                <div class="filter-badge">
+                    <i class="fas fa-check-circle"></i> 100% Organic
+                </div>
+            </div>
+
+            <!-- No Products Available Message -->
+            <div th:if="${#lists.isEmpty(products)}" class="no-products">
+                <div class="no-products-icon">
+                    <i class="fas fa-leaf"></i>
+                </div>
+                <h3>No Products Available</h3>
+                <p>We're restocking soon. Please check back later!</p>
+                <a href="/home" class="back-home-btn">
+                    <i class="fas fa-home"></i> Back to Home
+                </a>
+            </div>
+
+            <!-- Products Grid - Dynamic from Database -->
+            <div th:unless="${#lists.isEmpty(products)}" class="products-grid">
+                
+                <div th:each="product, iterStat : ${products}" class="product-card">
+                    
+                    <!-- Dynamic Badge based on price or index -->
+                    <div th:if="${product.pprice > 200}" class="product-badge premium">
+                        <i class="fas fa-crown"></i> Premium
+                    </div>
+                    <div th:unless="${product.pprice > 200}" class="product-badge organic">
+                        <i class="fas fa-leaf"></i> Organic
+                    </div>
+                    
+                    <!-- 🔥 FIXED: Product Image with Dynamic Path and Cache Buster -->
+                    <div class="product-image">
+                        <!-- Try to load image from database path, fallback to default -->
+                        <img th:if="${product.imagePath != null and product.imagePath != ''}"
+                             th:src="@{${product.imagePath} + '?t=' + ${#dates.createNow().time}}"
+                             th:alt="${product.pname}"
+                             class="product-img"
+                             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1627435601361-ec25f5b1d0e5?w=500&auto=format&fit=crop';">
+                        
+                        <!-- Default image if no image path -->
+                        <img th:unless="${product.imagePath != null and product.imagePath != ''}"
+                             src="https://images.unsplash.com/photo-1627435601361-ec25f5b1d0e5?w=500&auto=format&fit=crop"
+                             th:alt="${product.pname}"
+                             class="product-img">
+                        
+                        <!-- 🔥 NEW: New Product Badge (if added in last 24 hours) -->
+                       <div th:if="${product.createdDate != null and
+     (#dates.createNow().time - product.createdDate.time) < 86400000}"
+     class="new-badge">
+    <span>New</span>
+</div>
+                        
+                        <div class="product-overlay">
+                            <button class="quick-view-btn" th:data-product="${product.pname}">
+                                <i class="fas fa-eye"></i> Quick View
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Product Details -->
+                    <div class="product-info">
+                        <h3 class="product-title" th:text="${product.pname}">Green Tea</h3>
+                        
+                        <p class="product-description" th:text="${product.pdescription}">
+                            Fresh organic tea leaves
+                        </p>
+                        
+                        <div class="product-meta">
+                            <span class="product-price" th:text="'₹ ' + ${#numbers.formatDecimal(product.pprice, 0, 2)}">
+                                ₹ 120.00
+                            </span>
+                            <span class="product-unit">per 250g</span>
+                        </div>
+                        
+                        <!-- Dynamic Rating based on product or default -->
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                            <span>(4.5)</span>
+                        </div>
+                        
+                        <!-- Buy Now Button with Login Check -->
+                        <button class="buy-now-btn" 
+                                th:data-product="${product.pname}" 
+                                th:data-price="${product.pprice}"
+                                th:data-id="${product.pid}">
+                            <i class="fas fa-shopping-cart"></i> Buy Now
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features / Why Choose Us -->
+    <section class="why-choose-us" th:unless="${#lists.isEmpty(products)}">
+        <div class="container">
+            <h2>Why Choose Shree Ram Tea?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-seedling"></i>
+                    <h3>100% Organic</h3>
+                    <p>Certified organic tea from sustainable farms</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-truck"></i>
+                    <h3>Free Delivery</h3>
+                    <p>Free shipping on orders above ₹500</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-leaf"></i>
+                    <h3>Fresh Stock</h3>
+                    <p>Direct from garden, packed fresh</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>Quality Assured</h3>
+                    <p>Tested for purity and taste</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 🔥 NEW: Force image refresh script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            
+            // ---------- BUY NOW BUTTON - LOGIN CHECK ----------
+            const buyButtons = document.querySelectorAll('.buy-now-btn');
+            
+            buyButtons.forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const productName = this.getAttribute('data-product') || 'this product';
+                    alert('🔐 Please Login as a User to purchase ' + productName);
+                    setTimeout(() => {
+                        window.location.href = '/login';
+                    }, 500);
+                });
+            });
+            
+            // ---------- QUICK VIEW BUTTON ----------
+            const quickViewBtns = document.querySelectorAll('.quick-view-btn');
+            
+            quickViewBtns.forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const productName = this.getAttribute('data-product') || 'Product';
+                    alert('✨ ' + productName + '\nPlease login to view details');
+                });
+            });
+            
+            // ---------- 🔥 FIXED: Force refresh images with timestamp ----------
+            function refreshProductImages() {
+                const images = document.querySelectorAll('.product-image img');
+                const timestamp = new Date().getTime();
+                
+                images.forEach(img => {
+                    const currentSrc = img.getAttribute('src');
+                    // Add timestamp to bypass cache
+                    if (currentSrc && !currentSrc.includes('timestamp=')) {
+                        img.src = currentSrc + (currentSrc.includes('?') ? '&' : '?') + 'timestamp=' + timestamp;
+                    }
+                });
+                console.log('Product images refreshed with timestamp:', timestamp);
+            }
+            
+            // Run on page load
+            refreshProductImages();
+            
+            // Check for new products in session storage
+            if (sessionStorage.getItem('newProductAdded') === 'true') {
+                console.log('New product detected! Refreshing images...');
+                refreshProductImages();
+                
+                // Show notification
+                const notification = document.createElement('div');
+                notification.className = 'product-notification';
+                notification.innerHTML = `
+                    <i class="fas fa-leaf"></i>
+                    <span>New products added! Images updated.</span>
+                `;
+                document.body.appendChild(notification);
+                
+                setTimeout(() => {
+                    notification.style.opacity = '0';
+                    setTimeout(() => notification.remove(), 500);
+                }, 3000);
+                
+                // Clear flag
+                sessionStorage.removeItem('newProductAdded');
+            }
+            
+            // Add notification styles
+            const style = document.createElement('style');
+            style.textContent = `
+                .product-notification {
+                    position: fixed;
+                    bottom: 20px;
+                    right: 20px;
+                    background: linear-gradient(145deg, #2a7a3b, #1e5e2a);
+                    color: white;
+                    padding: 15px 25px;
+                    border-radius: 50px;
+                    display: flex;
+                    align-items: center;
+                    gap: 10px;
+                    box-shadow: 0 10px 30px rgba(42,122,59,0.3);
+                    z-index: 9999;
+                    animation: slideInUp 0.3s ease;
+                    font-weight: 600;
+                }
+                
+                @keyframes slideInUp {
+                    from {
+                        opacity: 0;
+                        transform: translateY(20px);
+                    }
+                    to {
+                        opacity: 1;
+                        transform: translateY(0);
+                    }
+                }
+                
+                .new-badge {
+                    position: absolute;
+                    top: 10px;
+                    right: 10px;
+                    background: #ff4757;
+                    color: white;
+                    padding: 4px 8px;
+                    border-radius: 20px;
+                    font-size: 0.7rem;
+                    font-weight: 700;
+                    z-index: 10;
+                    animation: pulse 2s infinite;
+                }
+                
+                @keyframes pulse {
+                    0%, 100% { transform: scale(1); }
+                    50% { transform: scale(1.1); }
+                }
+            `;
+            document.head.appendChild(style);
+            
+        });
+    </script>
+
+</body>
+
+</html>

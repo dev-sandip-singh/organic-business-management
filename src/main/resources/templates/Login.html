@@ -1,0 +1,252 @@
+<!-- 
+    Yeh Login Page hai - Admin aur User dono ke liye alag-alag login panels
+    Split screen design mein left side Admin login, right side User login
+    xmlns:th="http://www.thymeleaf.org" - Thymeleaf template engine ka namespace
+-->
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <!-- Meta tags - page ke baare mein information -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5" />
+    <title>Organic Business : Login</title>
+    
+    <!-- Font Awesome 6 - Icons ke liye -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    
+    <!-- External CSS Files -->
+    <link th:href="@{/css/Navigation.css}" rel="stylesheet" />
+    <link th:href="@{/css/Login.css}" rel="stylesheet" />
+</head>
+
+<body>
+
+    <!-- Navigation Fragment -->
+    <nav th:replace="~{Navigation::navbar()}"></nav>
+
+    <!-- ===== TOAST MESSAGES CONTAINER ===== -->
+    <div class="toast-container" id="toastContainer">
+        <!-- Success Message (Admin Login) -->
+        <div th:if="${success}" class="toast-message success" id="successToast">
+            <i class="fas fa-check-circle"></i>
+            <span th:text="${success}">Login successful!</span>
+            <button class="toast-close" onclick="this.parentElement.remove()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        
+        <!-- Success Message (User Login - from flash attributes) -->
+        <div th:if="${userSuccess}" class="toast-message success" id="userSuccessToast">
+            <i class="fas fa-check-circle"></i>
+            <span th:text="${userSuccess}">Login successful!</span>
+            <button class="toast-close" onclick="this.parentElement.remove()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        
+        <!-- Success Message (from session/redirect) - works for both -->
+        <div th:if="${session.success}" th:remove="session" class="toast-message success" id="sessionSuccessToast">
+            <i class="fas fa-check-circle"></i>
+            <span th:text="${session.success}">Login successful!</span>
+            <button class="toast-close" onclick="this.parentElement.remove()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        
+        <!-- Admin Error Message -->
+        <div th:if="${error}" class="toast-message error" id="errorToast">
+            <i class="fas fa-exclamation-circle"></i>
+            <span th:text="${error}">Error occurred!</span>
+            <button class="toast-close" onclick="this.parentElement.remove()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        
+        <!-- User Error Message -->
+        <div th:if="${error2}" class="toast-message error" id="error2Toast">
+            <i class="fas fa-exclamation-circle"></i>
+            <span th:text="${error2}">Error occurred!</span>
+            <button class="toast-close" onclick="this.parentElement.remove()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        
+        <!-- Info Message (if any) -->
+        <div th:if="${info}" class="toast-message info" id="infoToast">
+            <i class="fas fa-info-circle"></i>
+            <span th:text="${info}">Information</span>
+            <button class="toast-close" onclick="this.parentElement.remove()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- ===== LOGIN CONTAINER - SPLIT SCREEN DESIGN ===== -->
+    <div class="login-wrapper">
+        
+        <!-- ===== LEFT SIDE - ADMIN LOGIN PANEL ===== -->
+        <div class="login-panel admin-panel">
+            <div class="panel-overlay"></div>
+            <div class="panel-content">
+                <div class="badge">BUSINESS</div>
+                <h2>For <span class="highlight">Admins</span></h2>
+                <div class="icon-wrapper">
+                    <i class="fas fa-store-alt"></i>
+                </div>
+                
+                <!-- Admin Login Form -->
+                <form th:action="@{/adminLogin}" method="post" class="login-form">
+                    
+                    <!-- Email Input Group -->
+                    <div class="input-group">
+                        <label for="admin-email">
+                            <i class="fas fa-envelope"></i>
+                            <b>Email</b>
+                        </label>
+                        <input type="email" 
+                               id="admin-email" 
+                               name="email"
+                               placeholder="admin@organic.com" 
+                               required>
+                    </div>
+                    
+                    <!-- Password Input Group -->
+                    <div class="input-group">
+                        <label for="admin-password">
+                            <i class="fas fa-lock"></i>
+                            <b>Password</b>
+                        </label>
+                        <input type="password" 
+                               id="admin-password" 
+                               name="password"
+                               placeholder="••••••••" 
+                               required>
+                    </div>
+                    
+                    <!-- Error message display (inline) -->
+                    <small class="error-message" th:text="${error}" th:if="${error}"></small>
+                    
+                    <!-- Admin Login Button -->
+                    <button type="submit" class="login-btn admin-btn">
+                        <span>Admin Login</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- ===== RIGHT SIDE - USER LOGIN PANEL ===== -->
+        <div class="login-panel user-panel">
+            <div class="panel-overlay"></div>
+            <div class="panel-content">
+                <div class="badge">CUSTOMER</div>
+                <h2>For <span class="highlight">Users</span></h2>
+                <div class="icon-wrapper">
+                    <i class="fas fa-user"></i>
+                </div>
+                
+                <!-- User Login Form -->
+                <form th:action="@{/userlogin}" method="post" class="login-form">
+                    
+                    <!-- Email Input Group -->
+                    <div class="input-group">
+                        <label for="user-email">
+                            <i class="fas fa-envelope"></i>
+                            <b>Email</b>
+                        </label>
+                        <input type="email" 
+                               id="user-email" 
+                               name="userEmail"
+                               placeholder="user@example.com" 
+                               required>
+                    </div>
+                    
+                    <!-- Password Input Group -->
+                    <div class="input-group">
+                        <label for="user-password">
+                            <i class="fas fa-lock"></i>
+                            <b>Password</b>
+                        </label>
+                        <input type="password" 
+                               id="user-password" 
+                               name="userPassword"
+                               placeholder="••••••••" 
+                               required 
+                               minlength="4" 
+                               maxlength="8">
+                    </div>
+                    
+                    <!-- Error message display (inline) -->
+                    <small class="error-message" th:text="${error2}" th:if="${error2}"></small>
+                    
+                    <!-- User Login Button -->
+                    <button type="submit" class="login-btn user-btn">
+                        <span>User Login</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                    
+                    <!-- Register Link -->
+                    <div class="register-link">
+                        <span>Don't have an account?</span>
+                        <a th:href="@{/register}" class="register-cta">
+                            Register Here <i class="fas fa-user-plus"></i>
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Decorative Elements -->
+        <div class="leaf-decoration leaf-1">
+            <i class="fas fa-leaf"></i>
+        </div>
+        <div class="leaf-decoration leaf-2">
+            <i class="fas fa-seedling"></i>
+        </div>
+        <div class="leaf-decoration leaf-3">
+            <i class="fas fa-apple-alt"></i>
+        </div>
+    </div>
+
+    <!-- JavaScript for Auto-hide Messages -->
+    <script>
+        (function() {
+            // Auto-hide all toasts after 3 seconds
+            setTimeout(function() {
+                const toasts = document.querySelectorAll('.toast-message');
+                toasts.forEach(toast => {
+                    // Slide out animation
+                    toast.style.animation = 'slideOutRight 0.4s ease forwards';
+                    
+                    // Remove after animation
+                    setTimeout(() => {
+                        if (toast.parentElement) {
+                            toast.remove();
+                        }
+                    }, 400);
+                });
+            }, 3000);
+            
+            // Manual close buttons already work via onclick
+            
+            // Add slideOutRight animation if not exists
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes slideOutRight {
+                    from {
+                        opacity: 1;
+                        transform: translateX(0);
+                    }
+                    to {
+                        opacity: 0;
+                        transform: translateX(100%);
+                    }
+                }
+            `;
+            document.head.appendChild(style);
+        })();
+    </script>
+
+</body>
+</html>

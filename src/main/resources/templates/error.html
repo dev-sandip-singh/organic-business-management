@@ -1,0 +1,233 @@
+<!-- <!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page Not Found - Pavan Tea</title>
+    
+    <!-- Bootstrap & Fonts -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .error-container {
+            max-width: 600px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .error-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            padding: 50px 40px;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+            animation: slideUp 0.5s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .error-icon {
+            font-size: 100px;
+            color: #2E7D32;
+            margin-bottom: 20px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .error-code {
+            font-size: 80px;
+            font-weight: 800;
+            color: #2E7D32;
+            line-height: 1;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 0 #E8F5E9;
+        }
+
+        .error-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .error-message {
+            font-size: 16px;
+            color: #666;
+            margin-bottom: 30px;
+            line-height: 1.6;
+            max-width: 400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .error-actions {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 14px 30px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .btn-primary {
+            background: #2E7D32;
+            color: white;
+            box-shadow: 0 5px 15px rgba(46, 125, 50, 0.3);
+        }
+
+        .btn-primary:hover {
+            background: #1B5E20;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(46, 125, 50, 0.4);
+        }
+
+        .btn-secondary {
+            background: #f8f9fa;
+            color: #333;
+            border: 2px solid #e0e0e0;
+        }
+
+        .btn-secondary:hover {
+            background: #e9ecef;
+            transform: translateY(-2px);
+        }
+
+        .tea-cup {
+            position: relative;
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 20px;
+        }
+
+        .steam {
+            position: absolute;
+            width: 8px;
+            height: 40px;
+            background: rgba(255,255,255,0.5);
+            border-radius: 10px;
+            animation: steam 2s infinite;
+        }
+
+        .steam-1 { left: 35px; animation-delay: 0s; }
+        .steam-2 { left: 45px; animation-delay: 0.5s; }
+        .steam-3 { left: 55px; animation-delay: 1s; }
+
+        @keyframes steam {
+            0% {
+                transform: translateY(0) scale(1);
+                opacity: 0.5;
+            }
+            100% {
+                transform: translateY(-30px) scale(1.5);
+                opacity: 0;
+            }
+        }
+
+        .broken-link {
+            font-size: 14px;
+            color: #999;
+            margin-top: 20px;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+
+        .broken-link i {
+            color: #2E7D32;
+            margin-right: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="error-container">
+        <div class="error-card">
+            <!-- Animated Tea Cup -->
+            <div class="tea-cup">
+                <i class="fas fa-mug-hot error-icon"></i>
+                <div class="steam steam-1"></div>
+                <div class="steam steam-2"></div>
+                <div class="steam steam-3"></div>
+            </div>
+            
+            <!-- Error Code -->
+            <div class="error-code" th:text="${status} != null ? ${status} : '404'">404</div>
+            
+            <!-- Error Title -->
+            <div class="error-title" th:text="${status} == 500 ? 'Internal Server Error' : 'Oops! Page Not Found'">
+                Oops! Page Not Found
+            </div>
+            
+            <!-- Error Message -->
+            <div class="error-message" th:text="${status} == 500 ? 'Something went wrong on our end. Please try again later.' : 'The page you\'re looking for doesn\'t exist or has been moved. Don\'t worry, even the best teas sometimes need a new blend!'">
+                The page you're looking for doesn't exist or has been moved.
+            </div>
+            
+            <!-- Action Buttons -->
+            <div class="error-actions">
+                <a href="javascript:history.back()" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left"></i>
+                    Go Back
+                </a>
+                <a href="/" class="btn btn-primary">
+                    <i class="fas fa-home"></i>
+                    Home Page
+                </a>
+                <a href="/user/dashboard" class="btn btn-primary">
+                    <i class="fas fa-tachometer-alt"></i>
+                    Dashboard
+                </a>
+            </div>
+            
+            <!-- Broken Link Info - FIXED: Removed #httpServletRequest.requestURI -->
+            <div class="broken-link" th:if="${path} != null">
+                <i class="fas fa-link"></i>
+                <span th:text="${path}">/broken-link</span>
+                <span> - This link doesn't exist</span>
+            </div>
+        </div>
+    </div>
+</body>
+</html> -->

@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shree Ram Tea : Create Account</title>
+    
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+    
+    <!-- CSS Files -->
+    <link rel="stylesheet" th:href="@{/css/Navigation.css}">
+    <link rel="stylesheet" th:href="@{/css/Register.css}">
+</head>
+
+<body>
+
+    <!-- ===== TOAST MESSAGES CONTAINER ===== -->
+    <div class="toast-container" id="toastContainer">
+        <!-- Success Message (from flash attributes) -->
+        <div th:if="${success}" class="toast-message success" id="successToast">
+            <i class="fas fa-check-circle"></i>
+            <span th:text="${success}">Registration successful!</span>
+            <button class="toast-close" onclick="this.parentElement.remove()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        
+        <!-- Success Message (from session/redirect) -->
+        <div th:if="${session.success}" th:remove="session" class="toast-message success" id="sessionSuccessToast">
+            <i class="fas fa-check-circle"></i>
+            <span th:text="${session.success}">Registration successful!</span>
+            <button class="toast-close" onclick="this.parentElement.remove()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        
+        <!-- Error Message -->
+        <div th:if="${error}" class="toast-message error" id="errorToast">
+            <i class="fas fa-exclamation-circle"></i>
+            <span th:text="${error}">Error occurred!</span>
+            <button class="toast-close" onclick="this.parentElement.remove()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        
+        <!-- Info Message -->
+        <div th:if="${info}" class="toast-message info" id="infoToast">
+            <i class="fas fa-info-circle"></i>
+            <span th:text="${info}">Information</span>
+            <button class="toast-close" onclick="this.parentElement.remove()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Decorative Tea Leaves Background -->
+    <div class="tea-leaf-bg">
+        <i class="fas fa-leaf leaf leaf-1"></i>
+        <i class="fas fa-leaf leaf leaf-2"></i>
+        <i class="fas fa-leaf leaf leaf-3"></i>
+        <i class="fas fa-leaf leaf leaf-4"></i>
+        <i class="fas fa-leaf leaf leaf-5"></i>
+    </div>
+
+    <!-- MAIN SPLIT LAYOUT CONTAINER -->
+    <div class="split-layout-container">
+
+        <!-- ===== LEFT SIDE - WELCOME SECTION ===== -->
+        <div class="welcome-left-section">
+            
+            <!-- Floating Welcome Card -->
+            <div class="welcome-card">
+                <div class="welcome-icon-wrapper">
+                    <span class="welcome-big-emoji">🌿</span>
+                </div>
+                
+                <h1 class="welcome-title">
+                    Welcome to <span>Register Page!</span>
+                </h1>
+                
+                <div class="welcome-decoration">
+                    <span class="decoration-leaf">🍃</span>
+                    <span class="decoration-dot"></span>
+                    <span class="decoration-leaf">✨</span>
+                </div>
+                
+                <p class="welcome-subtitle">
+                    Join the Shree ram Tea family and experience the purest organic teas directly from our gardens.
+                </p>
+                
+                <!-- Floating Emojis Animation -->
+                <div class="floating-emojis">
+                    <span class="floating-emoji emoji-1">👋</span>
+                    <span class="floating-emoji emoji-2">🌱</span>
+                    <span class="floating-emoji emoji-3">🍃</span>
+                    <span class="floating-emoji emoji-4">✨</span>
+                    <span class="floating-emoji emoji-5">🍵</span>
+                </div>
+                
+                <!-- Benefits List -->
+                <div class="welcome-benefits">
+                    <div class="benefit-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>100% Organic Certified</span>
+                    </div>
+                    <div class="benefit-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Direct from Farmers</span>
+                    </div>
+                    <div class="benefit-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Free Delivery above ₹500</span>
+                    </div>
+                    <div class="benefit-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>5000+ Happy Customers</span>
+                    </div>
+                </div>
+                
+                <!-- Testimonial Preview -->
+                <div class="testimonial-preview">
+                    <div class="testimonial-avatars">
+                        <span class="avatar">👩</span>
+                        <span class="avatar">👨</span>
+                        <span class="avatar">🧑</span>
+                        <span class="avatar">👩‍🌾</span>
+                    </div>
+                    <p class="testimonial-text">
+                        "Best organic tea I've ever tasted!"
+                    </p>
+                </div>
+            </div>
+            
+            <!-- Decorative Tea Leaves for Left Side -->
+            <div class="left-side-decoration">
+                <i class="fas fa-leaf decor-leaf-1"></i>
+                <i class="fas fa-leaf decor-leaf-2"></i>
+                <i class="fas fa-leaf decor-leaf-3"></i>
+            </div>
+        </div>
+
+        <!-- ===== RIGHT SIDE - REGISTER FORM SECTION ===== -->
+        <div class="register-right-section">
+
+            <!-- Brand Header - Small -->
+            <div class="brand-header-small">
+                <div class="brand-logo-small">
+                    <i class="fas fa-leaf"></i>
+                </div>
+                <div class="brand-title-small">
+                    <h2>Shree Ram <span>Tea</span></h2>
+                    <p>Pure • Natural • Organic</p>
+                </div>
+            </div>
+
+            <!-- Register Card -->
+            <div class="register-card-enhanced">
+
+                <div class="register-header">
+                    <h2>Create Account</h2>
+                    <p>Join the Shree Ram Tea family</p>
+                </div>
+
+                <!-- Error Message (if any) - Inline error -->
+                <div th:if="${error}" class="error-message">
+                    <i class="fas fa-exclamation-circle"></i>
+                    <span th:text="${error}">Email already registered</span>
+                </div>
+
+                <!-- Registration Form -->
+                <form th:action="@{/saveUser}" method="post" class="register-form">
+
+                    <!-- Name Field -->
+                    <div class="input-group">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="name" name="name" placeholder=" " required>
+                        <label for="name">Full Name</label>
+                    </div>
+
+                    <!-- Email Field -->
+                    <div class="input-group">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" id="email" name="email" placeholder=" " required>
+                        <label for="email">Email Address</label>
+                    </div>
+
+                    <!-- Password Field -->
+                    <div class="input-group">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="password" name="password" placeholder=" " required minlength="4" maxlength="8">
+                        <label for="password">Password (4-8 characters)</label>
+                    </div>
+                    
+                    <!-- Password Hint -->
+                    <div class="password-hint">
+                        <span class="hint-dot"></span>
+                        <span class="hint-dot"></span>
+                        <span class="hint-dot"></span>
+                        <span class="hint-text">4-8 characters</span>
+                    </div>
+
+                    <!-- Register Button -->
+                    <button type="submit" class="register-btn">
+                        <span>Create Account</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+
+                    <!-- Login Link -->
+                    <div class="login-link-container">
+                        <span class="login-text">Already have an account?</span>
+                        <a th:href="@{/login}" class="login-link-text">
+                            Sign In <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+
+                </form>
+
+                <!-- Features -->
+                <div class="register-features">
+                    <span class="feature-item">
+                        <i class="fas fa-shield-alt"></i> Secure
+                    </span>
+                    <span class="feature-item">
+                        <i class="fas fa-clock"></i> Fast
+                    </span>
+                    <span class="feature-item">
+                        <i class="fas fa-leaf"></i> Organic
+                    </span>
+                </div>
+
+                <!-- Terms Footer -->
+                <p class="terms-footer">
+                    By creating an account, you agree to our 
+                    <a href="#" class="terms-link">Terms</a> and 
+                    <a href="#" class="terms-link">Privacy Policy</a>
+                </p>
+
+            </div> <!-- End Register Card -->
+            
+            <!-- Decorative Element -->
+            <div class="right-side-decoration">
+                <span class="dot-pattern"></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript for Auto-hide Messages -->
+    <script>
+        (function() {
+            // Auto-hide all toasts after 3 seconds
+            setTimeout(function() {
+                const toasts = document.querySelectorAll('.toast-message');
+                toasts.forEach(toast => {
+                    // Slide out animation
+                    toast.style.animation = 'slideOutRight 0.4s ease forwards';
+                    
+                    // Remove after animation
+                    setTimeout(() => {
+                        if (toast.parentElement) {
+                            toast.remove();
+                        }
+                    }, 400);
+                });
+            }, 3000);
+            
+            // Manual close buttons already work via onclick
+            
+            // Add slideOutRight animation if not exists
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes slideOutRight {
+                    from {
+                        opacity: 1;
+                        transform: translateX(0);
+                    }
+                    to {
+                        opacity: 0;
+                        transform: translateX(100%);
+                    }
+                }
+            `;
+            document.head.appendChild(style);
+        })();
+    </script>
+
+    <!-- Navigation Script -->
+    <th:block th:replace="~{Navigation::navbar-script}"></th:block>
+
+</body>
+
+</html>

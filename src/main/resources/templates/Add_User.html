@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pavan Tea : Add New User</title>
+    
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+    
+    <!-- CSS Files -->
+    <link rel="stylesheet" th:href="@{/css/Navigation.css}" />
+    <link rel="stylesheet" th:href="@{/css/Add_User.css}" />
+</head>
+
+<body>
+
+    <!-- Navigation Fragment -->
+    <nav th:replace="~{Navigation::navbar()}"></nav>
+    <th:block th:replace="~{Navigation::navbar-script}"></th:block>
+
+    <!-- Decorative Tea Leaves Background -->
+    <div class="tea-leaf-bg">
+        <i class="fas fa-leaf leaf leaf-1"></i>
+        <i class="fas fa-leaf leaf leaf-2"></i>
+        <i class="fas fa-leaf leaf leaf-3"></i>
+    </div>
+
+    <!-- Main Add User Container -->
+    <div class="add-user-container">
+
+        <!-- ===== HEADER WITH BACK BUTTON - FIXED ===== -->
+        <div class="page-header">
+            <a th:href="@{/admin/services}" class="back-btn">
+                <i class="fas fa-arrow-left"></i>
+                <span>Back to Admin Dashboard</span>
+            </a>
+            <div class="brand-badge">
+                <i class="fas fa-leaf"></i>
+                <span>Pavan Tea</span>
+            </div>
+        </div>
+
+        <!-- Add User Card -->
+        <div class="add-user-card">
+            
+            <!-- Card Header -->
+            <div class="card-header">
+                <div class="header-icon">
+                    <i class="fas fa-user-plus"></i>
+                </div>
+                <div class="header-title">
+                    <h1>Add New User</h1>
+                    <p>Create a new customer account</p>
+                </div>
+                <div class="header-badge">
+                    <span class="badge">Admin Access</span>
+                </div>
+            </div>
+
+            <!-- Error/Success Message (if any) -->
+            <div th:if="${error}" class="alert-message error">
+                <i class="fas fa-exclamation-circle"></i>
+                <span th:text="${error}">Error adding user</span>
+            </div>
+            <div th:if="${success}" class="alert-message success">
+                <i class="fas fa-check-circle"></i>
+                <span th:text="${success}">User added successfully!</span>
+            </div>
+
+            <!-- Add User Form -->
+            <form th:action="@{/addingUser}" method="post" class="add-user-form">
+                
+                <!-- Form Row - Full Name -->
+                <div class="form-group">
+                    <label for="name">
+                        <i class="fas fa-user"></i>
+                        <span>Full Name</span>
+                        <span class="required">*</span>
+                    </label>
+                    <div class="input-wrapper">
+                        <input type="text" id="name" name="uname" placeholder="Enter customer's full name" required>
+                        <i class="fas fa-check-circle input-icon success-icon"></i>
+                    </div>
+                    <span class="helper-text">Minimum 3 characters</span>
+                </div>
+
+                <!-- Form Row - Email -->
+                <div class="form-group">
+                    <label for="email">
+                        <i class="fas fa-envelope"></i>
+                        <span>Email Address</span>
+                        <span class="required">*</span>
+                    </label>
+                    <div class="input-wrapper">
+                        <input type="email" id="email" name="uemail" placeholder="customer@example.com" required>
+                        <i class="fas fa-check-circle input-icon success-icon"></i>
+                    </div>
+                    <span class="helper-text">Valid email address required</span>
+                </div>
+
+                <!-- Form Row - Phone Number -->
+                <div class="form-group">
+                    <label for="telephone">
+                        <i class="fas fa-phone-alt"></i>
+                        <span>Phone Number</span>
+                        <span class="required">*</span>
+                    </label>
+                    <div class="input-wrapper">
+                        <input type="tel" id="telephone" name="unumber" placeholder="9876543210" 
+                               pattern="[0-9]{10}" maxlength="10" required>
+                        <span class="country-code">+91</span>
+                    </div>
+                    <span class="helper-text">10-digit mobile number without country code</span>
+                </div>
+
+                <!-- Hidden Password Field (auto-generated) -->
+                <input type="hidden" name="upassword" value="2330" />
+                <input type="hidden" name="userType" value="CUSTOMER" />
+
+                <!-- Password Info Card -->
+                <div class="password-info-card">
+                    <div class="info-icon">
+                        <i class="fas fa-info-circle"></i>
+                    </div>
+                    <div class="info-content">
+                        <h4>Auto-generated Password</h4>
+                        <p>Default password <strong>2330</strong> will be assigned. User can change after login.</p>
+                    </div>
+                </div>
+
+                <!-- Form Actions -->
+                <div class="form-actions">
+                    <button type="submit" class="submit-btn">
+                        <i class="fas fa-user-plus"></i>
+                        <span>Create User Account</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                    
+                    <!-- ===== CANCEL BUTTON - FIXED ===== -->
+                    <a th:href="@{/admin/services}" class="cancel-btn">
+                        <i class="fas fa-times"></i>
+                        <span>Cancel</span>
+                    </a>
+                </div>
+
+            </form>
+
+            <!-- Quick Tips -->
+            <div class="quick-tips">
+                <div class="tips-header">
+                    <i class="fas fa-lightbulb"></i>
+                    <span>Quick Tips</span>
+                </div>
+                <ul class="tips-list">
+                    <li><i class="fas fa-check-circle"></i> Use customer's full legal name</li>
+                    <li><i class="fas fa-check-circle"></i> Verify email before submitting</li>
+                    <li><i class="fas fa-check-circle"></i> Phone number must be 10 digits</li>
+                    <li><i class="fas fa-check-circle"></i> Default password: <strong>2330</strong></li>
+                </ul>
+            </div>
+
+        </div>
+
+        <!-- Footer with Admin Link - FIXED -->
+        <div class="page-footer">
+            <p>© 2024 Pavan Tea - Admin Panel</p>
+            <div class="footer-links">
+                <a th:href="@{/admin/services}" class="footer-link">
+                    <i class="fas fa-tachometer-alt"></i> Admin Dashboard
+                </a>
+                <span class="separator">•</span>
+                <a href="#" class="footer-link">Privacy Policy</a>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- JavaScript for Form Validation -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.querySelector('.add-user-form');
+            const nameInput = document.getElementById('name');
+            const emailInput = document.getElementById('email');
+            const phoneInput = document.getElementById('telephone');
+
+            // Real-time validation
+            function validateName() {
+                const wrapper = nameInput.closest('.input-wrapper');
+                const icon = wrapper.querySelector('.success-icon');
+                if (nameInput.value.length >= 3) {
+                    nameInput.style.borderColor = '#27ae60';
+                    icon.style.opacity = '1';
+                    return true;
+                } else {
+                    nameInput.style.borderColor = nameInput.value.length > 0 ? '#e74c3c' : '#e2e8e2';
+                    icon.style.opacity = '0';
+                    return false;
+                }
+            }
+
+            function validateEmail() {
+                const wrapper = emailInput.closest('.input-wrapper');
+                const icon = wrapper.querySelector('.success-icon');
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (emailRegex.test(emailInput.value)) {
+                    emailInput.style.borderColor = '#27ae60';
+                    icon.style.opacity = '1';
+                    return true;
+                } else {
+                    emailInput.style.borderColor = emailInput.value.length > 0 ? '#e74c3c' : '#e2e8e2';
+                    icon.style.opacity = '0';
+                    return false;
+                }
+            }
+
+            function validatePhone() {
+                const phoneRegex = /^[0-9]{10}$/;
+                if (phoneRegex.test(phoneInput.value)) {
+                    phoneInput.style.borderColor = '#27ae60';
+                    return true;
+                } else {
+                    phoneInput.style.borderColor = phoneInput.value.length > 0 ? '#e74c3c' : '#e2e8e2';
+                    return false;
+                }
+            }
+
+            // Add event listeners
+            nameInput.addEventListener('input', validateName);
+            emailInput.addEventListener('input', validateEmail);
+            phoneInput.addEventListener('input', validatePhone);
+
+            // Auto-format phone number
+            phoneInput.addEventListener('input', function(e) {
+                this.value = this.value.replace(/[^0-9]/g, '').slice(0, 10);
+            });
+
+            // Form submission validation
+            form.addEventListener('submit', function(e) {
+                const isNameValid = validateName();
+                const isEmailValid = validateEmail();
+                const isPhoneValid = validatePhone();
+
+                if (!isNameValid || !isEmailValid || !isPhoneValid) {
+                    e.preventDefault();
+                    
+                    // Show error message
+                    const errorDiv = document.createElement('div');
+                    errorDiv.className = 'alert-message error';
+                    errorDiv.innerHTML = '<i class="fas fa-exclamation-circle"></i><span>Please fill all fields correctly</span>';
+                    
+                    const existingAlert = document.querySelector('.alert-message');
+                    if (existingAlert) {
+                        existingAlert.remove();
+                    }
+                    
+                    form.insertAdjacentElement('beforebegin', errorDiv);
+                    
+                    // Remove after 5 seconds
+                    setTimeout(() => {
+                        errorDiv.remove();
+                    }, 5000);
+                }
+            });
+        });
+    </script>
+
+</body>
+
+</html>

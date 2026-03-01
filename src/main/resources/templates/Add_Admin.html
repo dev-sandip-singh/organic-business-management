@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5" />
+	<title>Admin : Add New Admin / Partner</title>
+	
+	<!-- Font Awesome 6 for icons -->
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+	
+	<!-- Google Fonts -->
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+	
+	<!-- External CSS -->
+	<link rel="stylesheet" th:href="@{/css/Add_Admin.css}" />
+</head>
+
+<body>
+	<!-- Animated Background -->
+	<div class="bg-animation">
+		<div class="circle circle-1"></div>
+		<div class="circle circle-2"></div>
+		<div class="circle circle-3"></div>
+		<div class="circle circle-4"></div>
+	</div>
+	
+	<div class="container">
+		<!-- Back Button -->
+		<a href="/admin/services" class="back-btn">
+			<i class="fas fa-arrow-left"></i>
+			<span>Back to Services</span>
+		</a>
+		
+		<!-- Main Card -->
+		<div class="admin-card">
+			<!-- Card Header -->
+			<div class="card-header">
+				<div class="header-icon">
+					<i class="fas fa-user-plus"></i>
+				</div>
+				<h2>Add New Admin / Partner</h2>
+				<p>Create a new administrator or business partner account</p>
+			</div>
+			
+			<!-- Card Body - Form -->
+			<div class="card-body">
+				<form action="" th:action="@{/addingAdmin}" method="post" class="admin-form">
+					<!-- Admin Name Field -->
+					<div class="form-group">
+						<label for="adminName">
+							<i class="fas fa-user"></i>
+							<span>Admin Name</span>
+						</label>
+						<div class="input-wrapper">
+							<input 
+								type="text" 
+								id="adminName"
+								name="adminName" 
+								placeholder="Enter full name..." 
+								class="form-control" 
+								minlength="2" 
+								required
+							/>
+							<div class="input-icon">
+								<i class="fas fa-pen"></i>
+							</div>
+						</div>
+						<div class="input-hint">Minimum 2 characters required</div>
+					</div>
+					
+					<!-- Admin Email Field -->
+					<div class="form-group">
+						<label for="adminEmail">
+							<i class="fas fa-envelope"></i>
+							<span>Admin Email</span>
+						</label>
+						<div class="input-wrapper">
+							<input 
+								type="email" 
+								id="adminEmail"
+								name="adminEmail" 
+								placeholder="Enter email address..." 
+								class="form-control" 
+								required
+							/>
+							<div class="input-icon">
+								<i class="fas fa-at"></i>
+							</div>
+						</div>
+						<div class="input-hint">Valid email required for notifications</div>
+					</div>
+					
+					<!-- Admin Number Field -->
+					<div class="form-group">
+						<label for="adminNumber">
+							<i class="fas fa-phone-alt"></i>
+							<span>Admin Number</span>
+						</label>
+						<div class="input-wrapper">
+							<input 
+								type="tel" 
+								id="adminNumber"
+								name="adminNumber" 
+								placeholder="Enter 10 digit mobile number..." 
+								class="form-control" 
+								pattern="[0-9]{10}" 
+								maxlength="10"
+								required 
+							/>
+							<div class="input-icon">
+								<i class="fas fa-mobile-alt"></i>
+							</div>
+						</div>
+						<div class="input-hint">10 digit mobile number without country code</div>
+					</div>
+					
+					<!-- Hidden Password Field -->
+					<input type="hidden" name="adminPassword" value="1234" />
+					
+					<!-- Form Footer -->
+					<div class="form-footer">
+						<div class="password-info">
+							<i class="fas fa-info-circle"></i>
+							<span>Default password: <strong>1234</strong> (user can change later)</span>
+						</div>
+						
+						<div class="form-actions">
+							<button type="reset" class="btn btn-secondary">
+								<i class="fas fa-undo-alt"></i>
+								Reset
+							</button>
+							<button type="submit" class="btn btn-primary">
+								<i class="fas fa-user-plus"></i>
+								Add Admin
+								<div class="btn-shine"></div>
+							</button>
+						</div>
+					</div>
+				</form>
+			</div>
+			
+			<!-- Card Footer -->
+			<div class="card-footer">
+				<div class="security-badge">
+					<i class="fas fa-shield-alt"></i>
+					<span>Secure entry • All data encrypted</span>
+				</div>
+				<div class="time-badge">
+					<i class="fas fa-clock"></i>
+					<span id="liveTime"></span>
+				</div>
+			</div>
+		</div>
+		
+		<!-- Quick Tips -->
+		<div class="tips-card">
+			<div class="tips-header">
+				<i class="fas fa-lightbulb"></i>
+				<h3>Quick Tips</h3>
+			</div>
+			<ul class="tips-list">
+				<li><i class="fas fa-check-circle"></i> Use official email addresses for better security</li>
+				<li><i class="fas fa-check-circle"></i> Verify mobile number before submission</li>
+				<li><i class="fas fa-check-circle"></i> New admins will receive welcome email</li>
+				<li><i class="fas fa-check-circle"></i> Default password must be changed on first login</li>
+			</ul>
+		</div>
+	</div>
+	
+	<!-- JavaScript for Live Time -->
+	<script>
+		function updateTime() {
+			const now = new Date();
+			const options = { 
+				hour: '2-digit', 
+				minute: '2-digit', 
+				second: '2-digit',
+				hour12: true 
+			};
+			document.getElementById('liveTime').textContent = now.toLocaleTimeString('en-US', options);
+		}
+		setInterval(updateTime, 1000);
+		updateTime();
+	</script>
+</body>
+
+</html>

@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pavan Tea : Add New Product</title>
+    
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+    
+    <!-- CSS Files -->
+    <link rel="stylesheet" th:href="@{/css/Navigation.css}" />
+    <link rel="stylesheet" th:href="@{/css/Add_Product.css}" />
+    
+    <!-- Cache Control -->
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+</head>
+
+<body>
+
+    <!-- Navigation Fragment -->
+    <nav th:replace="~{Navigation::navbar()}"></nav>
+    <th:block th:replace="~{Navigation::navbar-script}"></th:block>
+
+    <!-- Decorative Tea Leaves Background -->
+    <div class="tea-leaf-bg">
+        <i class="fas fa-leaf leaf leaf-1"></i>
+        <i class="fas fa-leaf leaf leaf-2"></i>
+        <i class="fas fa-leaf leaf leaf-3"></i>
+    </div>
+
+    <!-- Main Add Product Container -->
+    <div class="add-product-container">
+
+        <!-- Header with Back Button -->
+        <div class="page-header">
+            <a th:href="@{/admin/services}" class="back-btn">
+                <i class="fas fa-arrow-left"></i>
+                <span>Back to Admin Dashboard</span>
+            </a>
+            <div class="brand-badge">
+                <i class="fas fa-leaf"></i>
+                <span>Pavan Tea</span>
+            </div>
+        </div>
+
+        <!-- Add Product Card -->
+        <div class="add-product-card">
+            
+            <!-- Card Header -->
+            <div class="card-header">
+                <div class="header-icon">
+                    <i class="fas fa-box"></i>
+                </div>
+                <div class="header-title">
+                    <h1>Add New Product</h1>
+                    <p>Add organic tea products to your store</p>
+                </div>
+                <div class="header-badge">
+                    <span class="badge">Admin Access</span>
+                </div>
+            </div>
+
+            <!-- Error/Success Message (if any) -->
+            <div th:if="${error}" class="alert-message error">
+                <i class="fas fa-exclamation-circle"></i>
+                <span th:text="${error}">Error adding product</span>
+            </div>
+            <div th:if="${success}" class="alert-message success">
+                <i class="fas fa-check-circle"></i>
+                <span th:text="${success}">Product added successfully!</span>
+            </div>
+
+            <!-- ===== ADD PRODUCT FORM WITH IMAGE UPLOAD ===== -->
+            <!-- IMPORTANT: enctype="multipart/form-data" is required for file upload -->
+            <form th:action="@{/addingProduct}" method="post" enctype="multipart/form-data" class="add-product-form">
+                
+                <!-- Form Row - Product Name -->
+                <div class="form-group">
+                    <label for="productName">
+                        <i class="fas fa-tag"></i>
+                        <span>Product Name</span>
+                        <span class="required">*</span>
+                    </label>
+                    <div class="input-wrapper">
+                        <input type="text" id="productName" name="pname" placeholder="e.g. Organic Green Tea" required>
+                        <i class="fas fa-check-circle input-icon success-icon"></i>
+                    </div>
+                    <span class="helper-text">Enter a unique product name</span>
+                </div>
+
+                <!-- Form Row - Product Price -->
+                <div class="form-group">
+                    <label for="productPrice">
+                        <i class="fas fa-rupee-sign"></i>
+                        <span>Product Price</span>
+                        <span class="required">*</span>
+                    </label>
+                    <div class="input-wrapper price-wrapper">
+                        <span class="currency-symbol">₹</span>
+                        <input type="number" id="productPrice" name="pprice" placeholder="299" step="0.01" min="0" required>
+                        <i class="fas fa-check-circle input-icon success-icon"></i>
+                    </div>
+                    <span class="helper-text">Enter price in Indian Rupees (₹)</span>
+                </div>
+
+                <!-- Form Row - Product Description -->
+                <div class="form-group">
+                    <label for="productDescription">
+                        <i class="fas fa-align-left"></i>
+                        <span>Product Description</span>
+                        <span class="required">*</span>
+                    </label>
+                    <div class="input-wrapper">
+                        <textarea id="productDescription" name="pdescription" rows="4" 
+                                  placeholder="Describe your product - ingredients, benefits, taste, etc." required></textarea>
+                        <span class="char-counter" id="charCounter">0/500</span>
+                    </div>
+                    <span class="helper-text">Minimum 10 characters, maximum 500 characters</span>
+                </div>
+
+                <!-- ===== PRODUCT IMAGE UPLOAD SECTION ===== -->
+                <div class="form-group image-upload-group">
+                    <label>
+                        <i class="fas fa-image"></i>
+                        <span>Product Image</span>
+                        <span class="required">*</span>
+                    </label>
+                    
+                    <!-- Image Upload Container -->
+                    <div class="image-upload-container">
+                        
+                        <!-- Hidden file input -->
+                        <input type="file" id="productImage" name="productImage" 
+                               accept="image/jpeg,image/jpg,image/png,image/webp,image/gif" 
+                               class="file-input" 
+                               required>
+                        
+                        <!-- Custom upload area -->
+                        <div class="upload-area" id="uploadArea">
+                            <div class="upload-icon">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                            </div>
+                            <h3 class="upload-title">Upload Product Image</h3>
+                            <p class="upload-text">
+                                Click to browse or drag and drop
+                            </p>
+                            <p class="upload-hint">
+                                Supports: JPG, JPEG, PNG, WEBP (Max 5MB)
+                            </p>
+                            <span class="browse-btn">
+                                <i class="fas fa-folder-open"></i> Choose File
+                            </span>
+                            <div class="file-name" id="fileName"></div>
+                        </div>
+                        
+                        <!-- Image Preview Card -->
+                        <div class="image-preview-card" id="imagePreviewCard" style="display: none;">
+                            <div class="preview-header">
+                                <h4>Image Preview</h4>
+                                <button type="button" class="change-image-btn" id="changeImageBtn">
+                                    <i class="fas fa-sync-alt"></i> Change
+                                </button>
+                            </div>
+                            <div class="preview-container">
+                                <img id="imagePreview" src="#" alt="Product Preview">
+                            </div>
+                            <div class="preview-footer">
+                                <span class="preview-badge">
+                                    <i class="fas fa-check-circle"></i> Ready to upload
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    <span class="helper-text">Upload a clear product image (recommended size: 500x500px)</span>
+                </div>
+
+                <!-- Form Actions -->
+                <div class="form-actions">
+                    <button type="submit" class="submit-btn" id="submitBtn">
+                        <i class="fas fa-plus-circle"></i>
+                        <span>Add Product</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                    <a th:href="@{/admin/services}" class="cancel-btn">
+                        <i class="fas fa-times"></i>
+                        <span>Cancel</span>
+                    </a>
+                </div>
+
+            </form>
+
+            <!-- Quick Tips -->
+            <div class="quick-tips">
+                <div class="tips-header">
+                    <i class="fas fa-lightbulb"></i>
+                    <span>Product Upload Tips</span>
+                </div>
+                <ul class="tips-list">
+                    <li><i class="fas fa-check-circle"></i> Use clear, high-quality product images</li>
+                    <li><i class="fas fa-check-circle"></i> White background works best</li>
+                    <li><i class="fas fa-check-circle"></i> Include price in rupees (₹)</li>
+                    <li><i class="fas fa-check-circle"></i> Describe ingredients & benefits</li>
+                    <li><i class="fas fa-check-circle"></i> Max image size: 5MB</li>
+                </ul>
+            </div>
+
+        </div>
+
+        <!-- Footer -->
+        <div class="page-footer">
+            <p>© 2024 Pavan Tea - Admin Panel</p>
+            <div class="footer-links">
+                <a th:href="@{/admin/services}" class="footer-link">
+                    <i class="fas fa-tachometer-alt"></i> Admin Dashboard
+                </a>
+                <span class="separator">•</span>
+                <a href="#" class="footer-link">Privacy Policy</a>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- JavaScript for Image Upload and Preview -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            
+            // ===== IMAGE UPLOAD & PREVIEW FUNCTIONALITY =====
+            const fileInput = document.getElementById('productImage');
+            const uploadArea = document.getElementById('uploadArea');
+            const imagePreviewCard = document.getElementById('imagePreviewCard');
+            const imagePreview = document.getElementById('imagePreview');
+            const fileName = document.getElementById('fileName');
+            const changeImageBtn = document.getElementById('changeImageBtn');
+            
+            // Check if elements exist
+            if (!fileInput || !uploadArea || !imagePreviewCard || !imagePreview || !fileName || !changeImageBtn) {
+                console.error('Required elements not found');
+                return;
+            }
+            
+            // Maximum file size: 5MB
+            const MAX_FILE_SIZE = 5 * 1024 * 1024;
+            
+            // Allowed file types
+            const ALLOWED_TYPES = ['image/jpeg', 'image/jpg', 'image/png', 'image/webp', 'image/gif'];
+            
+            // Trigger file input when upload area is clicked
+            uploadArea.addEventListener('click', function(e) {
+                // Don't trigger if clicking on browse button
+                if (e.target.classList.contains('browse-btn') || e.target.closest('.browse-btn')) {
+                    return;
+                }
+                fileInput.click();
+            });
+            
+            // Browse button click
+            const browseBtn = uploadArea.querySelector('.browse-btn');
+            if (browseBtn) {
+                browseBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    fileInput.click();
+                });
+            }
+            
+            // Handle drag and drop
+            uploadArea.addEventListener('dragover', function(e) {
+                e.preventDefault();
+                uploadArea.classList.add('dragover');
+            });
+            
+            uploadArea.addEventListener('dragleave', function() {
+                uploadArea.classList.remove('dragover');
+            });
+            
+            uploadArea.addEventListener('drop', function(e) {
+                e.preventDefault();
+                uploadArea.classList.remove('dragover');
+                
+                if (e.dataTransfer.files && e.dataTransfer.files.length) {
+                    fileInput.files = e.dataTransfer.files;
+                    handleImageUpload(e.dataTransfer.files[0]);
+                }
+            });
+            
+            // Handle file selection
+            fileInput.addEventListener('change', function() {
+                if (this.files && this.files[0]) {
+                    handleImageUpload(this.files[0]);
+                }
+            });
+            
+            // Image upload handler
+            function handleImageUpload(file) {
+                
+                // Validate file type
+                if (!ALLOWED_TYPES.includes(file.type)) {
+                    showError('Invalid file type. Please upload JPG, JPEG, PNG, WEBP, or GIF.');
+                    fileInput.value = '';
+                    return;
+                }
+                
+                // Validate file size
+                if (file.size > MAX_FILE_SIZE) {
+                    showError('File size exceeds 5MB limit. Please compress your image.');
+                    fileInput.value = '';
+                    return;
+                }
+                
+                // Show file name
+                fileName.textContent = '📁 ' + file.name;
+                fileName.style.display = 'block';
+                
+                // Preview image
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    imagePreview.src = e.target.result;
+                    imagePreviewCard.style.display = 'block';
+                    uploadArea.style.display = 'none';
+                    
+                    // Show success animation
+                    showSuccess('Image uploaded successfully!');
+                };
+                reader.onerror = function() {
+                    showError('Error reading file');
+                };
+                reader.readAsDataURL(file);
+            }
+            
+            // Change image button
+            changeImageBtn.addEventListener('click', function() {
+                fileInput.value = '';
+                imagePreviewCard.style.display = 'none';
+                uploadArea.style.display = 'block';
+                fileName.style.display = 'none';
+                imagePreview.src = '#';
+            });
+            
+            // ===== FORM VALIDATION =====
+            const form = document.querySelector('.add-product-form');
+            const nameInput = document.getElementById('productName');
+            const priceInput = document.getElementById('productPrice');
+            const descInput = document.getElementById('productDescription');
+            const charCounter = document.getElementById('charCounter');
+            
+            if (!form || !nameInput || !priceInput || !descInput || !charCounter) {
+                console.error('Form elements not found');
+                return;
+            }
+            
+            // Real-time validation
+            function validateName() {
+                const wrapper = nameInput.closest('.input-wrapper');
+                const icon = wrapper ? wrapper.querySelector('.success-icon') : null;
+                if (nameInput.value.length >= 3) {
+                    nameInput.style.borderColor = '#27ae60';
+                    if (icon) icon.style.opacity = '1';
+                    return true;
+                } else {
+                    nameInput.style.borderColor = nameInput.value.length > 0 ? '#e74c3c' : '#e2e8e2';
+                    if (icon) icon.style.opacity = '0';
+                    return false;
+                }
+            }
+            
+            function validatePrice() {
+                const wrapper = priceInput.closest('.input-wrapper');
+                const icon = wrapper ? wrapper.querySelector('.success-icon') : null;
+                const price = parseFloat(priceInput.value);
+                if (price > 0) {
+                    priceInput.style.borderColor = '#27ae60';
+                    if (icon) icon.style.opacity = '1';
+                    return true;
+                } else {
+                    priceInput.style.borderColor = priceInput.value.length > 0 ? '#e74c3c' : '#e2e8e2';
+                    if (icon) icon.style.opacity = '0';
+                    return false;
+                }
+            }
+            
+            function validateDescription() {
+                const length = descInput.value.length;
+                charCounter.textContent = length + '/500';
+                
+                if (length > 500) {
+                    descInput.value = descInput.value.substring(0, 500);
+                    charCounter.textContent = '500/500';
+                }
+                
+                if (length >= 10) {
+                    descInput.style.borderColor = '#27ae60';
+                    charCounter.style.color = '#27ae60';
+                    return true;
+                } else {
+                    descInput.style.borderColor = length > 0 ? '#e74c3c' : '#e2e8e2';
+                    charCounter.style.color = length > 0 ? '#e74c3c' : '#a0b0a0';
+                    return false;
+                }
+            }
+            
+            function validateImage() {
+                return fileInput.files.length > 0;
+            }
+            
+            // Add event listeners
+            nameInput.addEventListener('input', validateName);
+            nameInput.addEventListener('blur', validateName);
+            
+            priceInput.addEventListener('input', validatePrice);
+            priceInput.addEventListener('blur', validatePrice);
+            
+            descInput.addEventListener('input', validateDescription);
+            descInput.addEventListener('blur', validateDescription);
+            
+            // Initial validation
+            validateName();
+            validatePrice();
+            validateDescription();
+            
+            // Form submission validation
+            form.addEventListener('submit', function(e) {
+                const isNameValid = validateName();
+                const isPriceValid = validatePrice();
+                const isDescValid = validateDescription();
+                const isImageValid = validateImage();
+                
+                if (!isNameValid || !isPriceValid || !isDescValid || !isImageValid) {
+                    e.preventDefault();
+                    
+                    let errorMessage = 'Please fill all fields correctly: ';
+                    if (!isNameValid) errorMessage += '• Product Name ';
+                    if (!isPriceValid) errorMessage += '• Price ';
+                    if (!isDescValid) errorMessage += '• Description ';
+                    if (!isImageValid) errorMessage += '• Image ';
+                    
+                    showError(errorMessage);
+                    
+                    // Highlight missing image
+                    if (!isImageValid) {
+                        uploadArea.style.borderColor = '#e74c3c';
+                        uploadArea.style.animation = 'shake 0.4s ease';
+                        setTimeout(() => {
+                            uploadArea.style.animation = '';
+                        }, 500);
+                    }
+                    
+                    // Scroll to error
+                    const firstError = document.querySelector('.alert-message.error');
+                    if (firstError) {
+                        firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    }
+                }
+            });
+            
+            // ===== UTILITY FUNCTIONS =====
+            function showError(message) {
+                const errorDiv = document.createElement('div');
+                errorDiv.className = 'alert-message error';
+                errorDiv.innerHTML = '<i class="fas fa-exclamation-circle"></i><span>' + message + '</span>';
+                
+                const existingAlert = document.querySelector('.alert-message');
+                if (existingAlert) existingAlert.remove();
+                
+                form.insertAdjacentElement('beforebegin', errorDiv);
+                
+                setTimeout(() => {
+                    if (errorDiv.parentNode) {
+                        errorDiv.remove();
+                    }
+                }, 5000);
+            }
+            
+            function showSuccess(message) {
+                const successDiv = document.createElement('div');
+                successDiv.className = 'alert-message success';
+                successDiv.innerHTML = '<i class="fas fa-check-circle"></i><span>' + message + '</span>';
+                
+                const existingAlert = document.querySelector('.alert-message');
+                if (existingAlert) existingAlert.remove();
+                
+                form.insertAdjacentElement('beforebegin', successDiv);
+                
+                setTimeout(() => {
+                    if (successDiv.parentNode) {
+                        successDiv.remove();
+                    }
+                }, 3000);
+            }
+            
+            // ===== PRICE INPUT VALIDATION =====
+            priceInput.addEventListener('keypress', function(e) {
+                if (e.key === '-' || e.key === 'e' || e.key === 'E') {
+                    e.preventDefault();
+                }
+            });
+            
+            // ===== ACTIVE LINK HIGHLIGHTING =====
+            try {
+                const currentPath = window.location.pathname;
+                const navLinks = document.querySelectorAll('.nav-link');
+                
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    const href = link.getAttribute('href');
+                    if (href && currentPath.includes('/admin')) {
+                        link.classList.add('active');
+                    }
+                });
+            } catch (e) {
+                console.error('Error highlighting active link:', e);
+            }
+            
+            // ===== SET PRODUCT ADDED FLAG =====
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.get('success')) {
+                sessionStorage.setItem('productAdded', 'true');
+                
+                // Dispatch custom event for navbar
+                const event = new CustomEvent('productAdded', {
+                    detail: { timestamp: new Date().getTime() }
+                });
+                window.dispatchEvent(event);
+            }
+        });
+    </script>
+
+    <!-- Additional Script for Navbar Update -->
+    <script>
+        // This runs immediately to set flags
+        (function() {
+            // Set flag that we're on add product page
+            sessionStorage.setItem('onAddProductPage', 'true');
+            
+            // Clear on page unload
+            window.addEventListener('beforeunload', function() {
+                sessionStorage.removeItem('onAddProductPage');
+            });
+        })();
+    </script>
+	<!-- Add this script at the end of Add_Product.html, before closing </body> -->
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const form = document.querySelector('.add-product-form');
+        
+        form.addEventListener('submit', function() {
+            // Set flag before submitting
+            sessionStorage.setItem('newProductAdded', 'true');
+            console.log('Product added flag set');
+        });
+        
+        // Check if product was added successfully
+        const urlParams = new URLSearchParams(window.location.search);
+        if (urlParams.get('success')) {
+            // Call navbar function to update badge
+            if (window.parent.setNewProductFlag) {
+                window.parent.setNewProductFlag();
+            } else if (window.opener && window.opener.setNewProductFlag) {
+                window.opener.setNewProductFlag();
+            } else {
+                sessionStorage.setItem('newProductAdded', 'true');
+                localStorage.setItem('refreshProducts', Date.now().toString());
+            }
+            
+            // Show success message
+            const successMsg = document.createElement('div');
+            successMsg.className = 'alert-message success';
+            successMsg.innerHTML = '<i class="fas fa-check-circle"></i><span>Product added successfully! Check Products section.</span>';
+            document.querySelector('.add-product-card').prepend(successMsg);
+            
+            setTimeout(() => successMsg.remove(), 5000);
+        }
+    });
+</script>
+
+</body>
+
+</html>

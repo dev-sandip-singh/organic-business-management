@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Shree Ram Tea</title>
+    
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" th:href="@{/css/Admin_Page.css}" />
+    <style>
+        /* Table visibility classes */
+        .table-section {
+            display: block;
+            transition: all 0.3s ease;
+        }
+        .table-section.hidden {
+            display: none;
+        }
+        /* Active menu item */
+        .menu-item.active {
+            background: linear-gradient(90deg, rgba(255,215,0,0.15) 0%, rgba(255,215,0,0) 100%);
+            color: #ffd700;
+            border-left-color: #ffd700;
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h3><i class="fas fa-tea"></i> Shree Ram Tea</h3>
+            <p>Admin Panel</p>
+        </div>
+        
+        <div class="sidebar-menu">
+            <!-- 🔥 Clickable menu items with data-target -->
+            <div class="menu-item active" data-target="dashboard" onclick="showSection('dashboard')">
+                <i class="fas fa-dashboard"></i>
+                <span>Dashboard</span>
+            </div>
+            <div class="menu-item" data-target="admins" onclick="showSection('admins')">
+                <i class="fas fa-user-tie"></i>
+                <span>Admins</span>
+            </div>
+            <div class="menu-item" data-target="users" onclick="showSection('users')">
+                <i class="fas fa-users"></i>
+                <span>Users</span>
+            </div>
+            <div class="menu-item" data-target="products" onclick="showSection('products')">
+                <i class="fas fa-leaf"></i>
+                <span>Products</span>
+            </div>
+            <div class="menu-item" data-target="orders" onclick="showSection('orders')">
+                <i class="fas fa-shopping-cart"></i>
+                <span>Orders</span>
+            </div>
+            <div class="menu-item" data-target="payments" onclick="showSection('payments')">
+                <i class="fas fa-credit-card"></i>
+                <span>Payment History</span>
+            </div>
+            <div class="menu-item" data-target="reports" onclick="showSection('reports')">
+                <i class="fas fa-chart-bar"></i>
+                <span>Reports</span>
+            </div>
+            <div class="menu-item" data-target="settings" onclick="showSection('settings')">
+                <i class="fas fa-cog"></i>
+                <span>Settings</span>
+            </div>
+        </div>
+
+        <!-- Logout Button in Sidebar (Bottom) -->
+        <div class="sidebar-footer">
+            <a th:href="@{/logout}" class="logout-btn">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Logout</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Sidebar Overlay -->
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Top Bar -->
+        <div class="top-bar">
+            <div class="menu-toggle" onclick="toggleSidebar()">
+                <i class="fas fa-bars"></i>
+            </div>
+            
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Search...">
+            </div>
+            
+            <div class="admin-profile">
+                <div class="notification-badge">
+                    <i class="far fa-bell"></i>
+                    <span class="badge">3</span>
+                </div>
+                
+                <div class="profile-dropdown">
+                    <div class="profile-img">
+                        <span>A</span>
+                    </div>
+                    <div class="profile-info">
+                        <span>Admin</span>
+                    </div>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+
+                <!-- Logout Button in Top Bar (for mobile) -->
+                <a th:href="@{/logout}" class="mobile-logout-btn">
+                    <i class="fas fa-sign-out-alt"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- Admin Dashboard Container -->
+        <div class="admin-dashboard">
+            <!-- Header Section (Always Visible) -->
+            <div class="dashboard-header">
+                <div class="header-title">
+                    <div class="header-icon">
+                        <i class="fas fa-crown"></i>
+                    </div>
+                    <div class="header-text">
+                        <h1 id="dashboard-title">Admin Dashboard</h1>
+                        <p id="dashboard-subtitle">Manage your store - Admins, Users, Products & Orders</p>
+                    </div>
+                </div>
+                <!-- Logout Button in Header (for desktop) -->
+                <a th:href="@{/logout}" class="header-logout-btn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+
+            <!-- Stats Cards (Dashboard View Only) -->
+            <div id="stats-section" class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon admin-icon">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 th:text="${#lists.size(admins)}">0</h3>
+                        <p>Total Admins</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon user-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 th:text="${#lists.size(users)}">0</h3>
+                        <p>Total Users</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon product-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 th:text="${#lists.size(products)}">0</h3>
+                        <p>Total Products</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon order-icon">
+                        <i class="fas fa-shopping-cart"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 th:text="${#lists.size(orders)}">0</h3>
+                        <p>Total Orders</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- New Product Alert (Dashboard View Only) -->
+            <div id="alert-section" th:if="${hasNewProducts}" class="new-product-alert">
+                <i class="fas fa-gift"></i>
+                <span>New products added! Check out the latest arrivals.</span>
+                <span class="alert-badge">New</span>
+            </div>
+
+            <!-- Tables Section - Each table has its own ID for filtering -->
+            <div class="tables-section">
+                <!-- Admins Table -->
+                <div id="admins-table" class="table-section">
+                    <div class="table-card">
+                        <div class="table-header">
+                            <div class="table-title">
+                                <i class="fas fa-user-tie"></i>
+                                <h2>Admin Management</h2>
+                                <span class="badge" th:text="${#lists.size(admins)} + ' records'">0 records</span>
+                            </div>
+                            <a th:href="@{/addAdmin}" class="add-btn">
+                                <i class="fas fa-plus-circle"></i>
+                                <span>Add Admin</span>
+                            </a>
+                        </div>
+                        
+                        <div class="table-responsive">
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Name</th>
+                                        <th>Email</th>
+                                        <th>Phone</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr th:each="admin : ${admins}">
+                                        <td><span class="id-badge" th:text="${admin.adminId}">1</span></td>
+                                        <td><span class="name-cell" th:text="${admin.adminName}">Main Admin</span></td>
+                                        <td><span class="email-cell" th:text="${admin.adminEmail}">admin@gmail.com</span></td>
+                                        <td><span class="phone-cell" th:text="${admin.adminNumber}">9999999998</span></td>
+                                        <td class="actions-cell">
+                                            <a th:href="@{'/updateAdmin/'+${admin.adminId}}" class="action-btn edit-btn">
+                                                <i class="fas fa-edit"></i>
+                                            </a>
+                                            <a th:href="@{'/deleteAdmin/'+${admin.adminId}}" class="action-btn delete-btn"
+                                               onclick="return confirm('Are you sure?')">
+                                                <i class="fas fa-trash-alt"></i>
+                                            </a>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Users Table -->
+                <div id="users-table" class="table-section hidden">
+                    <div class="table-card">
+                        <div class="table-header">
+                            <div class="table-title">
+                                <i class="fas fa-users"></i>
+                                <h2>User Management</h2>
+                                <span class="badge" th:text="${#lists.size(users)} + ' records'">0 records</span>
+                            </div>
+                            <a th:href="@{/addUser}" class="add-btn">
+                                <i class="fas fa-plus-circle"></i>
+                                <span>Add User</span>
+                            </a>
+                        </div>
+                        
+                        <div class="table-responsive">
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Name</th>
+                                        <th>Email</th>
+                                        <th>Phone</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr th:each="user : ${users}">
+                                        <td><span class="id-badge" th:text="${user.uId}">1</span></td>
+                                        <td><span class="name-cell" th:text="${user.uname}">sandip singh</span></td>
+                                        <td><span class="email-cell" th:text="${user.uemail}">hellosandip404@gmail.com</span></td>
+                                        <td><span class="phone-cell" th:text="${user.unumber}">9554502678</span></td>
+                                        <td class="actions-cell">
+                                            <a th:href="@{'/updateUser/'+${user.uId}}" class="action-btn edit-btn">
+                                                <i class="fas fa-edit"></i>
+                                            </a>
+                                            <a th:href="@{'/deleteUser/'+${user.uId}}" class="action-btn delete-btn"
+                                               onclick="return confirm('Are you sure?')">
+                                                <i class="fas fa-trash-alt"></i>
+                                            </a>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Products Table -->
+                <div id="products-table" class="table-section hidden">
+                    <div class="table-card">
+                        <div class="table-header">
+                            <div class="table-title">
+                                <i class="fas fa-leaf"></i>
+                                <h2>Product Management</h2>
+                                <span class="badge" th:text="${#lists.size(products)} + ' records'">0 records</span>
+                                <span th:if="${newestProduct != null}" class="latest-badge">
+                                    <i class="fas fa-clock"></i> Latest
+                                </span>
+                            </div>
+                            <a th:href="@{/addProduct}" class="add-btn">
+                                <i class="fas fa-plus-circle"></i>
+                                <span>Add Product</span>
+                            </a>
+                        </div>
+                        
+                        <div class="table-responsive">
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Image</th>
+                                        <th>Name</th>
+                                        <th>Price</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr th:each="product : ${products}">
+                                        <td><span class="id-badge" th:text="${product.pid}">1</span></td>
+                                        <td>
+                                            <div class="product-image-cell">
+                                                <img th:if="${product.imagePath != null}"
+                                                     th:src="@{${product.imagePath} + '?t=' + ${#dates.createNow().time}}"
+                                                     class="product-thumbnail"
+                                                     onerror="this.src='https://images.unsplash.com/photo-1627435601361-ec25f5b1d0e5?w=100'">
+                                                <img th:unless="${product.imagePath != null}"
+                                                     src="https://images.unsplash.com/photo-1627435601361-ec25f5b1d0e5?w=100"
+                                                     class="product-thumbnail">
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <span class="product-name" th:text="${product.pname}">Green Tea</span>
+                                            <span th:if="${product == newestProduct}" class="new-indicator">New</span>
+                                        </td>
+                                        <td><span class="price-cell" th:text="'₹' + ${product.pprice}">₹120</span></td>
+                                        <td class="actions-cell">
+                                            <a th:href="@{'/updateProduct/'+${product.pid}}" class="action-btn edit-btn">
+                                                <i class="fas fa-edit"></i>
+                                            </a>
+                                            <a th:href="@{'/deleteProduct/'+${product.pid}}" class="action-btn delete-btn"
+                                               onclick="return confirm('Are you sure?')">
+                                                <i class="fas fa-trash-alt"></i>
+                                            </a>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Orders Table -->
+                <div id="orders-table" class="table-section hidden">
+                    <div class="table-card orders-card">
+                        <div class="table-header">
+                            <div class="table-title">
+                                <i class="fas fa-shopping-cart"></i>
+                                <h2>Order Management</h2>
+                                <span class="badge" th:text="${#lists.size(orders)} + ' records'">0 records</span>
+                            </div>
+                            <div class="order-filters">
+                                <span class="filter-badge">
+                                    <i class="fas fa-calendar"></i> Recent Orders
+                                </span>
+                            </div>
+                        </div>
+                        
+                        <div class="table-responsive">
+                            <table class="admin-table orders-table">
+                                <thead>
+                                    <tr>
+                                        <th>Order ID</th>
+                                        <th>Customer</th>
+                                        <th>Product</th>
+                                        <th>Total</th>
+                                        <th>Date</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr th:each="order : ${orders}">
+                                        <td><span class="id-badge" th:text="${order.oId}">#123</span></td>
+                                        <td><span class="customer-name" th:text="${order.user != null ? order.user.uname : 'N/A'}">John Doe</span></td>
+                                        <td><span class="product-name" th:text="${order.oName}">Green Tea</span></td>
+                                        <td><span class="total-cell" th:text="'₹' + ${order.totalAmmout}">₹240</span></td>
+                                        <td><span class="date-cell" th:text="${#dates.format(order.orderDate, 'dd MMM yyyy')}">13 Feb 2026</span></td>
+                                        <td>
+                                            <span class="status-badge" th:classappend="'status-' + ${order.status}" 
+                                                  th:text="${order.status}">Pending</span>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Payment Transactions Table -->
+                <div id="payments-table" class="table-section hidden">
+                    <div class="table-card">
+                        <div class="table-header">
+                            <div class="table-title">
+                                <i class="fas fa-credit-card"></i>
+                                <h2>Payment Transactions</h2>
+                                <span class="badge" th:text="${#lists.size(transactions)} + ' records'">0 records</span>
+                            </div>
+                            <div class="order-filters">
+                                <span class="filter-badge">
+                                    <i class="fas fa-clock"></i> All Transactions
+                                </span>
+                            </div>
+                        </div>
+                        
+                        <div class="table-responsive">
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th>Order ID</th>
+                                        <th>User ID</th>
+                                        <th>Product</th>
+                                        <th>Amount</th>
+                                        <th>Date</th>
+                                        <th>Status</th>
+                                        <th>Transaction ID</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr th:each="txn : ${transactions}">
+                                        <td><span class="id-badge" th:text="${txn.orderId}">ORD123</span></td>
+                                        <td><span th:text="${txn.userId != null ? 'User #' + txn.userId : 'Guest'}">User #1</span></td>
+                                        <td><span class="product-name" th:text="${txn.productName}">Green Tea</span></td>
+                                        <td><span class="price-cell" th:text="'₹' + ${txn.amount}">₹500</span></td>
+                                        <td><span class="date-cell" th:text="${#dates.format(txn.createdAt, 'dd MMM yyyy, HH:mm')}">16 Feb 2026, 14:30</span></td>
+                                        <td>
+                                            <span class="status-badge" 
+                                                  th:classappend="${txn.status == 'SUCCESS' ? 'status-success' : 
+                                                                 (txn.status == 'PENDING' ? 'status-pending' : 'status-failed')}"
+                                                  th:text="${txn.status}">SUCCESS</span>
+                                        </td>
+                                        <td><span class="transaction-id" th:text="${txn.transactionId != null ? txn.transactionId : 'N/A'}">TXN123456</span></td>
+                                    </tr>
+                                    <tr th:if="${#lists.isEmpty(transactions)}">
+                                        <td colspan="7" style="text-align: center; padding: 30px;">
+                                            <i class="fas fa-credit-card" style="font-size: 24px; color: #ccc; margin-bottom: 10px;"></i>
+                                            <p style="color: #666;">No payment transactions found</p>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer (Always Visible) -->
+            <div class="dashboard-footer">
+                <p>© 2024 Shree Ram Tea - Admin Dashboard. All rights reserved.</p>
+                <div class="footer-badges">
+                    <span class="footer-badge">
+                        <i class="fas fa-database"></i> Secure Connection
+                    </span>
+                    <span class="footer-badge">
+                        <i class="fas fa-clock"></i> <span th:text="${#dates.format(#dates.createNow(), 'dd MMM yyyy HH:mm')}">14 Feb 2026 15:30</span>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Toggle Sidebar
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('active');
+            document.getElementById('sidebarOverlay').classList.toggle('active');
+        }
+
+        // 🔥 Show selected section function
+        function showSection(sectionId) {
+            // Update active menu item
+            document.querySelectorAll('.menu-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            event.currentTarget.classList.add('active');
+
+            // Update header title
+            const titles = {
+                'dashboard': { title: 'Admin Dashboard', subtitle: 'Overview of your store' },
+                'admins': { title: 'Admin Management', subtitle: 'Manage administrator accounts' },
+                'users': { title: 'User Management', subtitle: 'Manage customer accounts' },
+                'products': { title: 'Product Management', subtitle: 'Manage your tea products' },
+                'orders': { title: 'Order Management', subtitle: 'Track customer orders' },
+                'payments': { title: 'Payment History', subtitle: 'View all payment transactions' },
+                'reports': { title: 'Reports', subtitle: 'Analytics and insights' },
+                'settings': { title: 'Settings', subtitle: 'Configure system preferences' }
+            };
+
+            document.getElementById('dashboard-title').textContent = titles[sectionId].title;
+            document.getElementById('dashboard-subtitle').textContent = titles[sectionId].subtitle;
+
+            // Hide all sections first
+            document.querySelectorAll('.table-section').forEach(section => {
+                section.classList.add('hidden');
+            });
+
+            // Show/Hide stats and alert based on section
+            const statsSection = document.getElementById('stats-section');
+            const alertSection = document.getElementById('alert-section');
+
+            if (sectionId === 'dashboard') {
+                // Show stats and alert for dashboard
+                statsSection.classList.remove('hidden');
+                if (alertSection) alertSection.classList.remove('hidden');
+            } else {
+                // Hide stats and alert for other sections
+                statsSection.classList.add('hidden');
+                if (alertSection) alertSection.classList.add('hidden');
+                
+                // Show the selected table
+                const selectedTable = document.getElementById(sectionId + '-table');
+                if (selectedTable) {
+                    selectedTable.classList.remove('hidden');
+                }
+            }
+        }
+
+        // Close sidebar when clicking outside
+        document.addEventListener('click', function(event) {
+            const sidebar = document.getElementById('sidebar');
+            const menuToggle = document.querySelector('.menu-toggle');
+            
+            if (!sidebar.contains(event.target) && !menuToggle.contains(event.target)) {
+                sidebar.classList.remove('active');
+                document.getElementById('sidebarOverlay').classList.remove('active');
+            }
+        });
+
+        // Confirm delete
+        document.querySelectorAll('.delete-btn').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                if (!confirm('Are you sure you want to delete this item?')) {
+                    e.preventDefault();
+                }
+            });
+        });
+
+        // Logout confirmation
+        document.querySelectorAll('.logout-btn, .header-logout-btn, .mobile-logout-btn').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                if (!confirm('Are you sure you want to logout?')) {
+                    e.preventDefault();
+                }
+            });
+        });
+
+        // Responsive handling
+        window.addEventListener('resize', function() {
+            if (window.innerWidth > 992) {
+                document.getElementById('sidebar').classList.remove('active');
+                document.getElementById('sidebarOverlay').classList.remove('active');
+            }
+        });
+
+        // Initialize - show dashboard by default
+        window.addEventListener('load', function() {
+            // Ensure dashboard is visible
+            document.querySelectorAll('.table-section').forEach(section => {
+                section.classList.add('hidden');
+            });
+            document.getElementById('stats-section').classList.remove('hidden');
+            if (document.getElementById('alert-section')) {
+                document.getElementById('alert-section').classList.remove('hidden');
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,651 @@
+/* ========== ORGANIC BUSINESS - COMPLETELY CORRECTED NAVIGATION STYLES ========== */
+/* File: Navigation.css - Place in /css/Navigation.css */
+/* Yeh CSS file Navigation bar ke saare styling handle karti hai */
+/* FIXED: 
+   1. Navbar kabhi bada nahi hoga (product click par)
+   2. Login page par duplicate navbar nahi aayega
+   3. ✅ Product update ke liye cache busting aur badges
+*/
+
+/* ---------- CSS VARIABLES ---------- */
+/* :root mein saare colors aur reusable values define hain */
+:root {
+    --primary: #2a7a3b;              /* Main green color */
+    --primary-light: #4c9f5e;         /* Light green for hover */
+    --primary-dark: #1e5e2a;          /* Dark green for text */
+    --primary-soft: rgba(42, 122, 59, 0.1);  /* Soft green background */
+    --white: #ffffff;                      /* White */
+    --dark: #1e3a2a;                        /* Dark green for headings */
+    --text-dark: #1e2e24;                      /* Dark text */
+    --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.05);    /* Small shadow */
+    --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.08);   /* Medium shadow */
+    --radius-full: 50px;        /* Full rounded */
+    --radius: 12px;              /* Regular radius */
+    
+    /* ✅ NEW: Product badge colors */
+    --badge-new: #ff4757;        /* Red for new badge */
+    --badge-new-light: #ff6b81;   /* Light red */
+    --badge-gradient: linear-gradient(145deg, #ff4757, #ff6b81);  /* Gradient for badge */
+}
+
+/* ---------- RESET & BASE ---------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: #f9fff7;
+    color: var(--text-dark);
+    line-height: 1.5;
+    overflow-x: hidden;
+}
+
+/* ---------- NAVBAR - FIXED SIZE, NO EXPANSION ---------- */
+.navbar {
+    position: sticky;
+    top: 0;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);  /* Glass morphism */
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: var(--shadow-md);
+    z-index: 1000;
+    border-bottom: 3px solid var(--primary);
+    
+    /* FIXED: Fixed minimum height - kabhi change nahi hoga */
+    min-height: 80px;
+    
+    /* NO transform or size transitions - sirf allowed properties par transition */
+    transition: box-shadow 0.3s ease, background 0.3s ease;
+}
+
+/* FIXED: Container with fixed height - kabhi change nahi hoga */
+.nav-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0.8rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    
+    /* CRITICAL FIX: Fixed height */
+    height: 80px;
+    
+    /* Remove all transitions that affect size */
+    transition: none;
+}
+
+/* ---------- BRAND SECTION - FIXED SIZE ---------- */
+.nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-shrink: 0;  /* Prevent shrinking */
+}
+
+/* Owner logo image */
+.owner-logo {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;  /* Maintain aspect ratio */
+    border: 3px solid var(--primary);
+    
+    /* FIXED: No scale transform - sirf color/shadow transitions */
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.owner-logo:hover {
+    border-color: var(--primary-light);
+    box-shadow: 0 6px 16px rgba(42, 122, 59, 0.35);
+    /* REMOVED: transform: scale() - size fixed */
+}
+
+/* Brand name text */
+.brand-name {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--dark);
+    letter-spacing: -0.5px;
+}
+
+/* Highlighted part of brand name */
+.brand-highlight {
+    color: var(--primary);
+    margin-left: 4px;
+    position: relative;
+}
+
+/* Coffee cup emoji after brand */
+.brand-highlight::after {
+    content: '☕';
+    font-size: 1rem;
+    position: absolute;
+    top: -8px;
+    right: -12px;
+    transform: rotate(15deg);
+}
+
+/* ---------- NAVIGATION LINKS - ABSOLUTELY FIXED SIZE ---------- */
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+}
+
+/* FIXED: Exact dimensions - kabhi change nahi hoga */
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    
+    /* CRITICAL FIX: Fixed padding and height - exact dimensions */
+    padding: 0.7rem 1.2rem;
+    height: 48px;
+    min-height: 48px;
+    max-height: 48px;
+    
+    color: var(--text-dark);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1.05rem;
+    border-radius: var(--radius-full);
+    
+    /* NO transform transitions - sirf allowed properties */
+    transition: background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+    
+    /* CRITICAL: No transform */
+    transform: none;
+}
+
+/* Link icons */
+.nav-link i {
+    font-size: 1.1rem;
+    color: var(--primary);
+    transition: color 0.3s ease;
+}
+
+/* Location icon special styling */
+.location-icon {
+    color: #e74c3c !important;  /* Red */
+    animation: pulse 2s infinite;  /* Pulse animation */
+}
+
+/* Pulse animation */
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+/* FIXED: Hover states - NO SIZE CHANGE */
+.nav-link:hover {
+    background: var(--primary-soft);
+    color: var(--primary-dark);
+    /* REMOVED: transform, padding changes */
+    padding: 0.7rem 1.2rem;  /* Same as normal */
+    height: 48px;  /* Same as normal */
+}
+
+.nav-link:hover i {
+    color: var(--primary-dark);
+    /* REMOVED: transform: scale() */
+}
+
+/* FIXED: Active state - NO SIZE CHANGE */
+.nav-link.active {
+    background: var(--primary);
+    color: var(--white);
+    box-shadow: 0 6px 16px rgba(42, 122, 59, 0.25);
+    padding: 0.7rem 1.2rem;  /* Same as normal */
+    height: 48px;  /* Same as normal */
+}
+
+.nav-link.active i {
+    color: var(--white);
+}
+
+.nav-link.active .location-icon {
+    color: white !important;
+}
+
+/* FIXED: Focus/Click states - NO SIZE CHANGE */
+.nav-link:focus,
+.nav-link:active,
+.nav-link:focus-visible {
+    outline: none;
+    padding: 0.7rem 1.2rem;  /* Same as normal */
+    height: 48px;  /* Same as normal */
+    transform: none;
+}
+
+/* ---------- ✅ NEW: PRODUCT BADGE FOR NAVBAR ---------- */
+/* "New" badge for products link */
+.nav-badge {
+    display: inline-block;
+    background: var(--badge-gradient);  /* Red gradient */
+    color: white;
+    font-size: 0.65rem;
+    font-weight: 700;
+    padding: 0.2rem 0.5rem;
+    border-radius: 20px;
+    margin-left: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    box-shadow: 0 2px 8px rgba(255, 71, 87, 0.3);
+    animation: navPulse 2s infinite;  /* Pulse animation */
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    transition: all 0.3s ease;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+/* Badge hover effect */
+.nav-badge:hover {
+    transform: scale(1.1);  /* Slight scale on hover */
+    background: linear-gradient(145deg, #ff6b81, #ff4757);
+    box-shadow: 0 4px 12px rgba(255, 71, 87, 0.5);
+}
+
+/* Active state badge - white with red text */
+.nav-link.active .nav-badge {
+    background: white;
+    color: var(--badge-new);
+    border-color: white;
+    box-shadow: 0 2px 8px rgba(255, 255, 255, 0.3);
+}
+
+/* ✅ NEW: Navbar pulse animation for badge */
+@keyframes navPulse {
+    0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 2px 8px rgba(255, 71, 87, 0.3);
+    }
+    50% {
+        transform: scale(1.1);
+        box-shadow: 0 4px 12px rgba(255, 71, 87, 0.5);
+    }
+}
+
+/* ✅ NEW: Navbar notification (floating message) */
+.nav-notification {
+    position: fixed;
+    top: 80px;
+    right: 20px;
+    background: linear-gradient(145deg, #2a7a3b, #1e5e2a);
+    color: white;
+    padding: 12px 24px;
+    border-radius: 50px;
+    font-weight: 600;
+    box-shadow: 0 10px 30px rgba(42, 122, 59, 0.3);
+    z-index: 9999;
+    animation: slideInRight 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    font-size: 0.95rem;
+}
+
+/* Notification icon spin */
+.nav-notification i {
+    font-size: 1.1rem;
+    animation: spin 2s linear infinite;
+}
+
+/* Spin animation */
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* Slide in from right */
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(100px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Slide out to right */
+@keyframes slideOutRight {
+    from {
+        opacity: 1;
+        transform: translateX(0);
+    }
+    to {
+        opacity: 0;
+        transform: translateX(100px);
+    }
+}
+
+/* ---------- LOGIN BUTTON - FIXED SIZE ---------- */
+.login-btn-nav {
+    background: linear-gradient(145deg, var(--primary), var(--primary-dark));
+    color: var(--white) !important;
+    
+    /* CRITICAL FIX: Fixed padding and height */
+    padding: 0.7rem 1.8rem;
+    height: 48px;
+    min-height: 48px;
+    max-height: 48px;
+    
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transform: none;
+}
+
+.login-btn-nav i {
+    color: var(--white) !important;
+}
+
+/* Hover state - no size change */
+.login-btn-nav:hover {
+    background: linear-gradient(145deg, var(--primary-dark), var(--primary));
+    /* REMOVED: transform, padding changes */
+    padding: 0.7rem 1.8rem;  /* Same as normal */
+    height: 48px;  /* Same as normal */
+    transform: none;
+}
+
+/* Active state - no size change */
+.login-btn-nav:active {
+    transform: none;
+    padding: 0.7rem 1.8rem;  /* Same as normal */
+    height: 48px;  /* Same as normal */
+}
+
+/* ---------- MOBILE MENU BUTTON - FIXED SIZE ---------- */
+.mobile-menu-btn {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 1.8rem;
+    color: var(--primary);
+    cursor: pointer;
+    
+    /* FIXED: Fixed dimensions */
+    width: 48px;
+    height: 48px;
+    padding: 0.5rem;
+    
+    display: none;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    
+    transition: color 0.3s ease, background-color 0.3s ease;
+    transform: none;
+}
+
+/* Hover state - no size change */
+.mobile-menu-btn:hover {
+    background: var(--primary-soft);
+    color: var(--primary-dark);
+    padding: 0.5rem;  /* Same as normal */
+    width: 48px;  /* Same as normal */
+    height: 48px;  /* Same as normal */
+}
+
+/* ---------- PRODUCT LINK SPECIFIC FIX ---------- */
+/* FIXED: Product link kabhi bada nahi hoga - overriding any styles */
+a[href="/products"],
+a[href="/products"]:hover,
+a[href="/products"]:focus,
+a[href="/products"]:active {
+    padding: 0.7rem 1.2rem !important;
+    height: 48px !important;
+    min-height: 48px !important;
+    max-height: 48px !important;
+    transform: none !important;
+}
+
+/* ---------- RESPONSIVE DESIGN - MAINTAINS FIXED SIZES ---------- */
+
+/* Tablets */
+@media (max-width: 992px) {
+    .nav-link span {
+        display: none;  /* Hide text, show only icons */
+    }
+    
+    .nav-link {
+        padding: 0.7rem;
+        width: 48px;  /* Square for icons only */
+        justify-content: center;
+    }
+    
+    .login-btn-nav {
+        padding: 0.7rem;
+        width: 48px;
+    }
+    
+    .login-btn-nav span {
+        display: none;  /* Hide text */
+    }
+    
+    /* ✅ Tablet: Product badge adjustment - absolute positioning */
+    .nav-badge {
+        position: absolute;
+        top: -5px;
+        right: -5px;
+        font-size: 0.55rem;
+        padding: 0.15rem 0.4rem;
+        margin-left: 0;
+    }
+    
+    .nav-link {
+        position: relative;  /* For absolute positioning of badge */
+    }
+}
+
+/* Mobile Devices */
+@media (max-width: 768px) {
+    .navbar {
+        min-height: 70px;
+    }
+    
+    .nav-container {
+        height: 70px;
+        padding: 0.6rem 1rem;
+    }
+    
+    .owner-logo {
+        width: 45px;
+        height: 45px;
+    }
+    
+    .brand-name {
+        font-size: 1.3rem;
+    }
+    
+    .brand-highlight::after {
+        font-size: 0.8rem;
+        top: -6px;
+        right: -10px;
+    }
+    
+    .mobile-menu-btn {
+        display: flex;
+        width: 44px;
+        height: 44px;
+    }
+    
+    /* Mobile menu slide out */
+    .nav-links {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 280px;
+        height: 100vh;
+        background: var(--white);
+        flex-direction: column;
+        justify-content: flex-start;
+        padding: 6rem 1.5rem 2rem;
+        box-shadow: -5px 0 30px rgba(0, 0, 0, 0.1);
+        transition: right 0.4s ease;
+        border-left: 3px solid var(--primary);
+        overflow-y: auto;
+    }
+    
+    .nav-links.active {
+        right: 0;  /* Slide in */
+    }
+    
+    .nav-link {
+        width: 100%;
+        padding: 1rem 1.2rem;
+        height: auto;  /* Auto height in mobile menu */
+        min-height: 52px;
+        max-height: none;
+    }
+    
+    .nav-link span {
+        display: inline-block;  /* Show text in mobile menu */
+    }
+    
+    .login-btn-nav {
+        width: 100%;
+        padding: 1rem 1.2rem;
+        height: auto;
+        min-height: 52px;
+        max-height: none;
+    }
+    
+    .login-btn-nav span {
+        display: inline-block;
+    }
+    
+    /* Product link in mobile */
+    a[href="/products"],
+    a[href="/products"]:hover,
+    a[href="/products"]:focus,
+    a[href="/products"]:active {
+        padding: 1rem 1.2rem !important;
+        height: auto !important;
+        min-height: 52px !important;
+        max-height: none !important;
+    }
+    
+    /* ✅ Mobile: Nav badge in mobile menu */
+    .nav-badge {
+        display: inline-block !important;
+        position: static;  /* Back to inline */
+        margin-left: 0.5rem;
+        font-size: 0.6rem;
+        padding: 0.2rem 0.5rem;
+    }
+    
+    /* ✅ Mobile: Notification adjustment */
+    .nav-notification {
+        top: 70px;
+        right: 10px;
+        left: 10px;  /* Full width minus margins */
+        padding: 10px 16px;
+        font-size: 0.9rem;
+    }
+}
+
+/* Small Mobile Devices */
+@media (max-width: 480px) {
+    .nav-container {
+        height: 65px;
+        padding: 0.5rem 0.8rem;
+    }
+    
+    .owner-logo {
+        width: 40px;
+        height: 40px;
+    }
+    
+    .brand-name {
+        font-size: 1.2rem;
+    }
+    
+    .brand-highlight::after {
+        display: none;  /* Hide emoji on very small screens */
+    }
+    
+    .mobile-menu-btn {
+        width: 40px;
+        height: 40px;
+        font-size: 1.5rem;
+    }
+    
+    .nav-links {
+        width: 100%;  /* Full width on small mobile */
+        border-left: none;
+        border-top: 3px solid var(--primary);
+    }
+    
+    /* ✅ Small mobile: Smaller badge */
+    .nav-badge {
+        font-size: 0.55rem;
+        padding: 0.15rem 0.4rem;
+    }
+}
+
+/* ---------- SCROLL EFFECT - NO SIZE CHANGE ---------- */
+.navbar.scrolled {
+    background: rgba(255, 255, 255, 0.98);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* ---------- ✅ DARK MODE SUPPORT FOR NEW ELEMENTS ---------- */
+@media (prefers-color-scheme: dark) {
+    .navbar {
+        background: rgba(20, 30, 22, 0.95);
+        border-bottom-color: var(--primary-light);
+    }
+    
+    .brand-name {
+        color: var(--white);
+    }
+    
+    .nav-link {
+        color: #e0e8e0;
+    }
+    
+    .nav-links {
+        background: #1a241c;
+    }
+    
+    /* ✅ Dark mode: Nav badge */
+    .nav-badge {
+        box-shadow: 0 2px 8px rgba(255, 71, 87, 0.5);
+    }
+    
+    .nav-link.active .nav-badge {
+        background: var(--white);
+        color: var(--badge-new);
+    }
+    
+    /* ✅ Dark mode: Notification */
+    .nav-notification {
+        background: linear-gradient(145deg, #1e5e2a, #2a7a3b);
+        border-color: rgba(76, 159, 94, 0.3);
+    }
+}
+
+/* ---------- ✅ PRINT STYLES ---------- */
+@media print {
+    .nav-badge,
+    .nav-notification {
+        display: none !important;  /* Hide badges when printing */
+    }
+}
+
+/* ---------- ✅ ANIMATION REDUCED MOTION ---------- */
+@media (prefers-reduced-motion: reduce) {
+    /* Disable animations for users who prefer reduced motion */
+    .nav-badge,
+    .nav-notification,
+    .location-icon {
+        animation: none !important;
+    }
+}

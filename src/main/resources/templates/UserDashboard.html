@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Dashboard - Shree Ram Tea</title>
+    
+    <!-- Bootstrap & Fonts -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" th:href="@{/css/user-dashboard.css}">
+    
+    <style>
+        /* Additional inline styles for search */
+        .search-results-info {
+            margin-top: 15px;
+            padding: 10px 15px;
+            background: #E8F5E9;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 14px;
+            color: #2E7D32;
+            animation: slideIn 0.3s ease;
+        }
+        
+        .search-results-info button {
+            color: #2E7D32;
+            font-weight: 600;
+            text-decoration: none;
+            border: none;
+            background: none;
+            cursor: pointer;
+            padding: 5px 10px;
+        }
+        
+        .search-results-info button:hover {
+            text-decoration: underline;
+        }
+        
+        #clearSearchBtn {
+            background: #6c757d;
+            margin-left: 10px;
+        }
+        
+        #clearSearchBtn:hover {
+            background: #5a6268;
+        }
+        
+        .search-loader {
+            text-align: center;
+            margin-top: 10px;
+            color: #2E7D32;
+            font-size: 14px;
+        }
+        
+        .toast-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 9999;
+        }
+        
+        .toast {
+            background: white;
+            border-radius: 8px;
+            padding: 12px 20px;
+            margin-bottom: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            animation: slideInRight 0.3s ease;
+            max-width: 350px;
+        }
+        
+        .toast.success { border-left: 4px solid #28a745; }
+        .toast.error { border-left: 4px solid #dc3545; }
+        .toast.warning { border-left: 4px solid #ffc107; }
+        .toast.info { border-left: 4px solid #17a2b8; }
+        
+        .toast i { font-size: 20px; }
+        .toast.success i { color: #28a745; }
+        .toast.error i { color: #dc3545; }
+        .toast.warning i { color: #ffc107; }
+        .toast.info i { color: #17a2b8; }
+        
+        .toast-message { flex: 1; font-size: 14px; color: #333; }
+        .toast-close {
+            background: none;
+            border: none;
+            color: #999;
+            cursor: pointer;
+            font-size: 16px;
+            padding: 0 5px;
+        }
+        .toast-close:hover { color: #333; }
+        
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(100%);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ===== SIDEBAR ===== -->
+    <div class="dashboard-sidebar">
+        <div class="sidebar-brand">
+            <div class="brand-icon">
+                <i class="fas fa-leaf"></i>
+            </div>
+            <div class="brand-text">Shree Ram Tea</div>
+            <div class="brand-subtext">Organic · Premium</div>
+        </div>
+
+        <div class="sidebar-user">
+            <div class="user-avatar" th:text="${user != null ? #strings.substring(user.uname, 0, 1) : 'U'}">U</div>
+            <div class="user-info">
+                <h5 th:text="${user != null ? user.uname : 'Guest'}">Guest User</h5>
+                <p><i class="fas fa-envelope"></i> <span th:text="${user != null ? user.uemail : 'guest@example.com'}">guest@example.com</span></p>
+            </div>
+        </div>
+
+        <div class="sidebar-menu">
+            <div class="menu-section">
+                <p class="menu-label">MAIN</p>
+                <a href="/user/dashboard" class="menu-item active">
+                    <i class="fas fa-home"></i>
+                    <span>Dashboard</span>
+                    <span class="menu-badge" th:text="${totalProducts != null ? totalProducts : 0}">0</span>
+                </a>
+                <a href="/user/products" class="menu-item">
+                    <i class="fas fa-box"></i>
+                    <span>All Products</span>
+                </a>
+                <a href="/user/orders" class="menu-item">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span>My Orders</span>
+                    <span th:if="${pendingOrders != null and pendingOrders > 0}" 
+                          class="menu-badge" 
+                          th:text="${pendingOrders}">0</span>
+                </a>
+                <a href="/payment/history" class="menu-item">
+                    <i class="fas fa-credit-card"></i>
+                    <span>Payment History</span>
+                </a>
+            </div>
+        </div>
+
+        <div class="sidebar-footer">
+            <a href="/logout" class="logout-btn">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Logout</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <div class="dashboard-main">
+        <!-- Welcome Card -->
+        <div class="welcome-card">
+            <h1 class="welcome-title">
+                Welcome back, <span th:text="${user != null ? user.uname : 'Guest'}">User</span>!
+            </h1>
+            <p class="lead">Discover our finest collection of organic teas, carefully curated for tea lovers.</p>
+            <div class="date-badge">
+                <i class="fas fa-calendar-alt"></i>
+                <span th:text="${#dates.format(#dates.createNow(), 'EEEE, dd MMMM yyyy')}">Monday, 14 February 2026</span>
+            </div>
+        </div>
+
+        <!-- Stats Grid -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                </div>
+                <div class="stat-content">
+                    <h3 th:text="${totalOrders != null ? totalOrders : 0}">0</h3>
+                    <p>Total Orders</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <div class="stat-content">
+                    <h3 th:text="${pendingOrders != null ? pendingOrders : 0}">0</h3>
+                    <p>Pending Orders</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <div class="stat-content">
+                    <h3 th:text="${deliveredOrders != null ? deliveredOrders : 0}">0</h3>
+                    <p>Delivered Orders</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-rupee-sign"></i>
+                </div>
+                <div class="stat-content">
+                    <h3 th:text="'₹' + ${#numbers.formatDecimal(totalSpent != null ? totalSpent : 0, 0, 'COMMA', 0, 'POINT')}">₹0</h3>
+                    <p>Total Spent</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Search Section -->
+        <div class="search-section">
+            <h3><i class="fas fa-search" style="color: #2E7D32; margin-right: 10px;"></i> Find Your Perfect Tea</h3>
+            <div class="search-wrapper">
+                <input type="text" class="search-input" id="searchInput"
+                       placeholder="Search by product name (e.g., Green Tea, Masala Chai, Herbal Tea...)" 
+                       autocomplete="off">
+                <button type="button" class="search-btn" id="searchBtn">
+                    <i class="fas fa-search"></i> Search
+                </button>
+                <button type="button" class="search-btn" id="clearSearchBtn" style="background: #6c757d; display: none;">
+                    <i class="fas fa-times"></i> Clear
+                </button>
+            </div>
+            <div id="searchLoader" class="search-loader" style="display: none;">
+                <i class="fas fa-spinner fa-spin"></i> Searching...
+            </div>
+            <div id="searchResultsInfo" class="search-results-info" style="display: none;">
+                <span id="resultsCount"></span>
+                <button class="btn btn-link" onclick="resetSearch()">Show All Products</button>
+            </div>
+        </div>
+
+        <!-- Featured Products -->
+        <div class="products-section">
+            <h2 class="section-title">
+                <i class="fas fa-star" style="color: #FFD700;"></i>
+                Featured Organic Teas
+            </h2>
+            
+            <div th:if="${products == null or #lists.isEmpty(products)}" class="empty-state" id="emptyState">
+                <i class="fas fa-box-open"></i>
+                <p>No products available at the moment. Check back soon!</p>
+            </div>
+
+            <div th:unless="${products == null or #lists.isEmpty(products)}" class="products-grid" id="productsGrid">
+                <div th:each="product : ${products}" class="product-card" 
+                     th:attr="
+                        data-product-id=${product.pid},
+                        data-product-name=${product.pname},
+                        data-product-category=${product.category != null ? product.category : 'Organic Tea'}
+                     ">
+                    <div class="product-image">
+                        <img th:if="${product.imagePath != null}"
+                             th:src="@{${product.imagePath}}" 
+                             th:alt="${product.pname}"
+                             onerror="this.src='https://images.unsplash.com/photo-1564890369478-c89ca6d9cde9?w=500'">
+                        <img th:unless="${product.imagePath != null}"
+                             src="https://images.unsplash.com/photo-1564890369478-c89ca6d9cde9?w=500" 
+                             th:alt="${product.pname}">
+                        <div class="product-badge" th:if="${product.pprice > 500}">Premium</div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category" th:text="${product.category != null ? product.category : 'Organic Tea'}">Green Tea</div>
+                        <h4 th:text="${product.pname}">Product Name</h4>
+                        <p class="product-description" th:text="${product.pdescription}">Description</p>
+                        <div class="product-price" th:text="${product.pprice}">0</div>
+                        <div class="product-actions">
+                            <a th:href="@{'/user/product/' + ${product.pid}}" class="btn-view">
+                                <i class="fas fa-info-circle"></i> Details
+                            </a>
+                            <a th:href="${'http://localhost:2330/payment/initiate?productId=' + product.pid + 
+                                       '&productName=' + product.pname + 
+                                       '&amount=' + product.pprice + 
+                                       '&quantity=1' + 
+                                       (user != null ? '&userId=' + user.uId : '')}" 
+                               class="btn-buy-now">
+                                <i class="fas fa-bolt"></i> Buy Now
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- 🔥 FIXED: Search JavaScript -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('✅ Dashboard JS Loaded');
+            
+            // ===== COLLECT PRODUCT DATA =====
+            const allProducts = [];
+            document.querySelectorAll('.product-card').forEach(card => {
+                allProducts.push({
+                    name: card.getAttribute('data-product-name') || card.querySelector('h4')?.textContent || '',
+                    category: card.getAttribute('data-product-category') || card.querySelector('.product-category')?.textContent || '',
+                    element: card
+                });
+            });
+            console.log(`📦 Loaded ${allProducts.length} products`);
+            
+            // ===== GET DOM ELEMENTS =====
+            const searchInput = document.getElementById('searchInput');
+            const searchBtn = document.getElementById('searchBtn');
+            const clearBtn = document.getElementById('clearSearchBtn');
+            const searchLoader = document.getElementById('searchLoader');
+            const resultsInfo = document.getElementById('searchResultsInfo');
+            const resultsCount = document.getElementById('resultsCount');
+            const emptyState = document.getElementById('emptyState');
+            
+            if (!searchInput || !searchBtn) {
+                console.error('Search elements not found!');
+                return;
+            }
+            
+            // ===== SEARCH FUNCTION =====
+            function performSearch() {
+                const keyword = searchInput.value.trim().toLowerCase();
+                
+                if (!keyword) {
+                    alert('Please enter a search term');
+                    return;
+                }
+                
+                // Show loading
+                if (searchLoader) searchLoader.style.display = 'block';
+                searchBtn.disabled = true;
+                
+                setTimeout(() => {
+                    // Filter products
+                    const filtered = allProducts.filter(p => 
+                        p.name.toLowerCase().includes(keyword) || 
+                        p.category.toLowerCase().includes(keyword)
+                    );
+                    
+                    // Hide all
+                    allProducts.forEach(p => p.element.style.display = 'none');
+                    
+                    // Show filtered
+                    filtered.forEach(p => p.element.style.display = 'flex');
+                    
+                    // Update UI
+                    if (searchLoader) searchLoader.style.display = 'none';
+                    searchBtn.disabled = false;
+                    
+                    if (filtered.length > 0) {
+                        resultsCount.textContent = `Found ${filtered.length} product${filtered.length > 1 ? 's' : ''} matching "${keyword}"`;
+                        resultsInfo.style.display = 'flex';
+                        clearBtn.style.display = 'inline-block';
+                        if (emptyState) emptyState.style.display = 'none';
+                        alert(`Found ${filtered.length} products`);
+                    } else {
+                        resultsCount.textContent = `No products found matching "${keyword}"`;
+                        resultsInfo.style.display = 'flex';
+                        clearBtn.style.display = 'inline-block';
+                        
+                        if (emptyState) {
+                            emptyState.style.display = 'block';
+                            emptyState.innerHTML = `
+                                <i class="fas fa-search"></i>
+                                <p>No products found matching "${keyword}"</p>
+                                <button class="btn-custom" onclick="resetSearch()">Show All Products</button>
+                            `;
+                        }
+                        alert('No products found');
+                    }
+                    
+                    console.log(`🔍 Found ${filtered.length} products`);
+                }, 300);
+            }
+            
+            // ===== RESET SEARCH =====
+            window.resetSearch = function() {
+                searchInput.value = '';
+                allProducts.forEach(p => p.element.style.display = 'flex');
+                resultsInfo.style.display = 'none';
+                clearBtn.style.display = 'none';
+                if (emptyState) {
+                    emptyState.style.display = 'none';
+                    emptyState.innerHTML = `
+                        <i class="fas fa-box-open"></i>
+                        <p>No products available at the moment. Check back soon!</p>
+                    `;
+                }
+                alert('Showing all products');
+            };
+            
+            // ===== EVENT LISTENERS =====
+            searchBtn.addEventListener('click', performSearch);
+            
+            searchInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    performSearch();
+                }
+            });
+            
+            if (clearBtn) {
+                clearBtn.addEventListener('click', window.resetSearch);
+            }
+            
+            // ===== IMAGE FALLBACK =====
+            document.querySelectorAll('.product-image img').forEach(img => {
+                img.addEventListener('error', function() {
+                    this.src = 'https://images.unsplash.com/photo-1564890369478-c89ca6d9cde9?w=500';
+                });
+            });
+        });
+    </script>
+</body>
+</html>

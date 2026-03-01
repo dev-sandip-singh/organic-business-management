@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Successful · Pavan Tea</title>
+    
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2B6F4B;
+            --primary-dark: #1E4F36;
+            --primary-light: #E8F3E9;
+            --success: #27AE60;
+            --white: #FFFFFF;
+            --dark: #2C3E50;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .success-container {
+            max-width: 600px;
+            width: 100%;
+        }
+
+        .success-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            padding: 50px;
+            text-align: center;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+            animation: slideUp 0.5s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .success-animation {
+            margin-bottom: 30px;
+        }
+
+        .checkmark-circle {
+            width: 100px;
+            height: 100px;
+            background: var(--success);
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: pulse 2s infinite;
+        }
+
+        .checkmark-circle i {
+            font-size: 50px;
+            color: white;
+            animation: checkRotate 0.5s ease;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(39, 174, 96, 0.4); }
+            50% { transform: scale(1.1); box-shadow: 0 0 0 20px rgba(39, 174, 96, 0); }
+        }
+
+        @keyframes checkRotate {
+            from { transform: rotate(-180deg) scale(0); }
+            to { transform: rotate(0) scale(1); }
+        }
+
+        h1 {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 10px;
+        }
+
+        .success-message {
+            font-size: 18px;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .order-details {
+            background: linear-gradient(135deg, var(--primary-light), var(--white));
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            text-align: left;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px dashed rgba(0,0,0,0.1);
+        }
+
+        .detail-row:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .detail-label {
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .detail-value {
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .transaction-id {
+            background: var(--primary);
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .transaction-id span {
+            display: block;
+            font-size: 20px;
+            font-weight: 700;
+            margin-top: 5px;
+            letter-spacing: 2px;
+        }
+
+        /* 🔥 NEW: Redirect Timer Styles */
+        .redirect-timer {
+            margin: 20px 0;
+            padding: 15px;
+            background: var(--primary-light);
+            border-radius: 10px;
+            color: var(--dark);
+        }
+
+        .timer-progress {
+            width: 100%;
+            height: 6px;
+            background: rgba(43, 111, 75, 0.2);
+            border-radius: 3px;
+            margin-top: 10px;
+            overflow: hidden;
+        }
+
+        .timer-bar {
+            height: 100%;
+            background: var(--primary);
+            width: 100%;
+            animation: shrink 5s linear forwards;
+        }
+
+        @keyframes shrink {
+            from { width: 100%; }
+            to { width: 0%; }
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            border: none;
+            font-size: 16px;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(43, 111, 75, 0.3);
+        }
+
+        .btn-secondary {
+            background: var(--white);
+            color: var(--primary);
+            border: 2px solid var(--primary-light);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary-light);
+            transform: translateY(-2px);
+        }
+
+        .btn-skip {
+            background: transparent;
+            color: var(--primary);
+            border: 2px dashed var(--primary);
+        }
+
+        .btn-skip:hover {
+            background: var(--primary-light);
+            transform: translateY(-2px);
+        }
+
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: var(--primary);
+            animation: confetti 5s ease-in-out infinite;
+        }
+
+        @keyframes confetti {
+            0% { transform: translateY(-100vh) rotate(0deg); }
+            100% { transform: translateY(100vh) rotate(720deg); }
+        }
+
+        .tea-cup {
+            animation: steam 2s infinite;
+        }
+
+        @keyframes steam {
+            0%, 100% { transform: translateY(0) scale(1); opacity: 0.5; }
+            50% { transform: translateY(-10px) scale(1.1); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Confetti Effect -->
+    <div id="confetti"></div>
+
+    <div class="success-container">
+        <div class="success-card">
+            <div class="success-animation">
+                <div class="checkmark-circle">
+                    <i class="fas fa-check"></i>
+                </div>
+                <div class="tea-cup">
+                    <i class="fas fa-mug-hot" style="font-size: 40px; color: var(--primary);"></i>
+                </div>
+            </div>
+
+            <h1>Payment Successful! 🎉</h1>
+            <p class="success-message">Thank you for your order. Your tea will be brewed fresh!</p>
+
+            <div class="order-details">
+                <div class="detail-row">
+                    <span class="detail-label">Order ID:</span>
+                    <span class="detail-value" th:text="${orderId}">ORD1234567890</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Product:</span>
+                    <span class="detail-value" th:text="${productName}">Green Tea</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Amount Paid:</span>
+                    <span class="detail-value" th:text="'₹' + ${amount}">₹499</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Payment Method:</span>
+                    <span class="detail-value">
+                        <i class="fas fa-credit-card"></i> Card ending in <span th:text="${cardLastFour}">1234</span>
+                    </span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Date & Time:</span>
+                    <span class="detail-value" th:text="${#dates.format(timestamp, 'dd MMM yyyy, hh:mm a')}">13 Feb 2026, 02:30 PM</span>
+                </div>
+            </div>
+
+            <div class="transaction-id">
+                <i class="fas fa-receipt"></i>
+                <span>Transaction ID</span>
+                <span th:text="${transactionId}">TXN1234567890ABCD</span>
+            </div>
+
+            <!-- 🔥 NEW: Auto Redirect Timer -->
+            <div class="redirect-timer">
+                <i class="fas fa-clock"></i> 
+                Redirecting to dashboard in <span id="timer">5</span> seconds...
+                <div class="timer-progress">
+                    <div class="timer-bar"></div>
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <a href="http://localhost:2330/user/dashboard" class="btn btn-primary">
+                    <i class="fas fa-home"></i> Dashboard
+                </a>
+                <a href="http://localhost:2330/user/orders" class="btn btn-secondary">
+                    <i class="fas fa-box"></i> My Orders
+                </a>
+                <button onclick="skipRedirect()" class="btn btn-skip">
+                    <i class="fas fa-forward"></i> Skip
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Create confetti
+        function createConfetti() {
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.animationDelay = Math.random() * 5 + 's';
+                confetti.style.backgroundColor = `hsl(${Math.random() * 360}, 100%, 50%)`;
+                document.body.appendChild(confetti);
+            }
+        }
+
+        createConfetti();
+
+        // 🔥 NEW: Auto Redirect Function
+        let seconds = 5;
+        const timerElement = document.getElementById('timer');
+        
+        const countdown = setInterval(function() {
+            seconds--;
+            timerElement.textContent = seconds;
+            
+            if (seconds <= 0) {
+                clearInterval(countdown);
+                window.location.href = 'http://localhost:2330/user/dashboard';
+            }
+        }, 1000);
+
+        // 🔥 NEW: Skip Redirect Function
+        function skipRedirect() {
+            clearInterval(countdown);
+            window.location.href = 'http://localhost:2330/user/dashboard';
+        }
+
+        // Remove confetti after animation
+        setTimeout(() => {
+            document.querySelectorAll('.confetti').forEach(el => el.remove());
+        }, 5000);
+    </script>
+</body>
+</html>

@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TEA : ABOUT US</title>
+    
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+    
+    <!-- External CSS File -->
+    <link rel="stylesheet" th:href="@{/css/About.css}" />
+    
+    <!-- Navigation CSS (if separate) -->
+    <link rel="stylesheet" th:href="@{/css/Navigation.css}" />
+    
+    <style>
+        /* Toast Notification Styles (kept minimal in HTML for functionality) */
+        .toast-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 9999;
+        }
+        
+        .toast {
+            background: white;
+            border-radius: 8px;
+            padding: 12px 20px;
+            margin-bottom: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            animation: slideInRight 0.3s ease;
+            max-width: 350px;
+        }
+        
+        .toast.success { border-left: 4px solid #28a745; }
+        .toast.error { border-left: 4px solid #dc3545; }
+        .toast.warning { border-left: 4px solid #ffc107; }
+        .toast.info { border-left: 4px solid #17a2b8; }
+        
+        .toast i { font-size: 20px; }
+        .toast.success i { color: #28a745; }
+        .toast.error i { color: #dc3545; }
+        .toast.warning i { color: #ffc107; }
+        .toast.info i { color: #17a2b8; }
+        
+        .toast-message { flex: 1; font-size: 14px; color: #333; }
+        .toast-close {
+            background: none;
+            border: none;
+            color: #999;
+            cursor: pointer;
+            font-size: 16px;
+            padding: 0 5px;
+        }
+        .toast-close:hover { color: #333; }
+        
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(100%);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        /* Form Loading State */
+        .submit-btn.loading {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+        .submit-btn.loading i {
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation Fragment -->
+    <nav th:replace="~{Navigation::navbar()}"></nav>
+    <th:block th:replace="~{Navigation::navbar-script}"></th:block>
+
+    <!-- Toast Notification Container -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- ===== HERO SECTION ===== -->
+    <section class="about-hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <span class="hero-subtitle">Welcome to</span>
+            <h1>Shree Ram <span class="highlight">Tea</span></h1>
+            <div class="hero-divider"></div>
+            <p class="hero-description">Discover the story behind our organic teas • Quality • Purity • Trust since 2020</p>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <span class="stat-number">100%</span>
+                    <span class="stat-label">Organic</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">5000+</span>
+                    <span class="stat-label">Happy Customers</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">50+</span>
+                    <span class="stat-label">Tea Varieties</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <div class="about-container">
+
+        <!-- === SECTION 1: COMPANY IDENTITY === -->
+        <section class="content-section">
+            <div class="section-title-wrapper">
+                <span class="section-badge">Company Profile</span>
+                <h2 class="section-main-title">Shree Ram Food & Beverage's</h2>
+                <p class="section-subtitle">Pure • Natural • Organic • Est. 2020</p>
+            </div>
+
+            <div class="company-grid">
+                <!-- Repacked & Packed By -->
+                <div class="company-card">
+                    <div class="card-icon">
+                        <i class="fas fa-box-open"></i>
+                    </div>
+                    <div class="card-content">
+                        <span class="card-label">Repacked & Packed By</span>
+                        <h3>Shree Ram Food & Beverage's</h3>
+                        <span class="card-badge">Certified Facility</span>
+                    </div>
+                </div>
+
+                <!-- RSN / GST Number -->
+                <div class="company-card">
+                    <div class="card-icon">
+                        <i class="fas fa-id-card"></i>
+                    </div>
+                    <div class="card-content">
+                        <span class="card-label">RSN / GST Number</span>
+                        <h3>RSN : XXX/1, E Ward</h3>
+                        <span class="card-badge">Government Registered</span>
+                    </div>
+                </div>
+
+                <!-- Factory Address with DUMMY PHOTO -->
+                <div class="company-card card-full">
+                    <div class="card-icon">
+                        <i class="fas fa-factory"></i>
+                    </div>
+                    <div class="card-content">
+                        <span class="card-label">Factory Address</span>
+                        <h3>Xyz Mil, Near Royal English School</h3>
+                        <p>utter pradesh - +91 9918231485, India</p>
+                        <span class="card-badge verified">
+                            <i class="fas fa-check-circle"></i> Verified Manufacturing Unit
+                        </span>
+                    </div>
+                    <!-- DUMMY FACTORY PHOTO (as requested) -->
+                    <div class="factory-photo-dummy">
+                        <i class="fas fa-image"></i>
+                        <span>Factory</span>
+                        <i class="fas fa-camera"></i>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- === SECTION 2: FOUNDER === -->
+        <section class="content-section founder-section">
+            <div class="founder-wrapper">
+                <div class="founder-info">
+                    <span class="section-badge light">Meet The Visionary</span>
+                    <h2 class="founder-name">Sandip Singh</h2>
+                    <h3 class="founder-title">Founder & Chief Tea Taster</h3>
+                    
+                    <div class="founder-quote">
+                        <i class="fas fa-quote-left"></i>
+                        <p>"Every cup of tea tells a story of dedication, purity, and love for nature. At Pavan Tea, we're not just selling tea; we're sharing a piece of our heart."</p>
+                    </div>
+                    
+                    <div class="founder-details">
+                        <div class="detail-item">
+                            <i class="fas fa-graduation-cap"></i>
+                            <span>Knit Engineering College</span>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Sultanpur, Utter Pradesh</span>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-trophy"></i>
+                            <span>Young Entrepreneur 2024</span>
+                        </div>
+                    </div>
+                    
+                    <a href="mailto:sandipsingh2682001@gmail.com" class="founder-email">
+                        <i class="fas fa-envelope"></i>
+                        sandipsingh2682001@gmail.com
+                    </a>
+                </div>
+                
+                <div class="founder-visual">
+                    <div class="founder-circle">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <div class="experience-badge">
+                        <span class="exp-number">5+</span>
+                        <span class="exp-text">Years of Experience</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- === SECTION 3: OUR ROOTS === -->
+        <section class="content-section roots-section">
+            <div class="section-title-wrapper">
+                <span class="section-badge">Our Roots</span>
+                <h2 class="section-main-title">Where Our Journey Began</h2>
+                <p class="section-subtitle">The places that shaped our story</p>
+            </div>
+
+            <div class="roots-grid">
+                <!-- College Card -->
+                <div class="root-card college">
+                    <div class="root-icon">
+                        <i class="fas fa-university"></i>
+                    </div>
+                    <div class="root-content">
+                        <span class="root-tag">Alma Mater</span>
+                        <h3>Knit Engineering College</h3>
+                        <p class="root-location">
+                            <i class="fas fa-map-pin"></i> Sultanpur, Utter Pradesh
+                        </p>
+                        <div class="root-features">
+                            <span><i class="fas fa-check-circle"></i> Aktu Affiliated</span>
+                            <span><i class="fas fa-check-circle"></i> AICTE Approved</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Address Card -->
+                <div class="root-card address">
+                    <div class="root-icon">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <div class="root-content">
+                        <span class="root-tag">Headquarters</span>
+                        <h3>Prem Vihar, Noida</h3>
+                        <p class="root-location">
+                            <i class="fas fa-location-dot"></i> utter pradesh, Near knit, sultanpur,
+                        </p>
+                        <div class="address-meta">
+                            <span class="pincode">
+                                <i class="fas fa-map-pin"></i> 274205
+                            </span>
+                            <span class="state">
+                                <i class="fas fa-flag"></i> Utter Pradesh
+                            </span>
+                        </div>
+                        <a href="https://www.google.com/maps/search/?api=1&query=Gandhi+Vihar+Badaraghunathpur+Madanpur+Janla+Bhubaneswar+752054" 
+                           target="_blank" class="direction-btn">
+                            <i class="fas fa-directions"></i> Get Directions
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- === SECTION 4: CONTACT & FORM (with highlighted words) === -->
+        <section class="content-section contact-section">
+            <div class="contact-wrapper">
+                <div class="contact-header">
+                    <div class="contact-icon-large">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h2>Get In Touch</h2>
+                    <p>Have questions? We'd love to hear from you. Send us a message and we'll respond within 24 hours.</p>
+                </div>
+
+                <div class="contact-grid">
+                    <!-- Contact Info Cards -->
+                    <div class="contact-info-grid">
+                        <div class="contact-info-item">
+                            <div class="contact-icon insta">
+                                <i class="fa-brands fa-square-instagram"></i>
+                            </div>
+                            <div class="contact-detail">
+                                <span class="contact-label">Instagram</span>
+                                <span class="contact-value">@abcdxyz</span>
+                                <a href="https://instagram.com/abcdxyz" target="_blank">Follow Us →</a>
+                            </div>
+                        </div>
+
+                        <div class="contact-info-item">
+                            <div class="contact-icon phone">
+                                <i class="fa-solid fa-phone"></i>
+                            </div>
+                            <div class="contact-detail">
+                                <span class="contact-label">Call Us</span>
+                                <span class="contact-value">+91 9918231485</span>
+                                <a href="tel:+919918231485">Call Now →</a>
+                            </div>
+                        </div>
+
+                        <div class="contact-info-item">
+                            <div class="contact-icon email">
+                                <i class="fa-solid fa-envelope"></i>
+                            </div>
+                            <div class="contact-detail">
+                                <span class="contact-label">Business Email</span>
+                                <span class="contact-value">shreeram488@gmail.com</span>
+                                <a href="mailto:xyz488@gmail.com">Send Mail →</a>
+                            </div>
+                        </div>
+
+                        <div class="contact-info-item">
+                            <div class="contact-icon founder">
+                                <i class="fa-solid fa-envelope-open-text"></i>
+                            </div>
+                            <div class="contact-detail">
+                                <span class="contact-label">Founder's Email</span>
+                                <span class="contact-value">Sandipsingh2682001@gmail.com</span>
+                                <a href="mailto:Sandipsingh2682001@gmail.com">Contact Founder →</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CONTACT FORM as box card -->
+                    <div class="contact-form-wrapper">
+                        <div class="form-header">
+                            <h3>Send us a Message</h3>
+                            <p>We typically reply within 24 hours</p>
+                        </div>
+                        
+                        <form th:action="@{/contact/send-message}" method="post" class="contact-form" id="contactForm">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="name">
+                                        <i class="fas fa-user"></i>
+                                        Your Name
+                                    </label>
+                                    <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="email">
+                                        <i class="fas fa-envelope"></i>
+                                        Email Address
+                                    </label>
+                                    <input type="email" id="email" name="email" placeholder="your@email.com" required>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="subject">
+                                    <i class="fas fa-tag"></i>
+                                    Subject
+                                </label>
+                                <input type="text" id="subject" name="subject" placeholder="What's this about?" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="message">
+                                    <i class="fas fa-comment"></i>
+                                    Message
+                                </label>
+                                <textarea id="message" name="message" rows="4" placeholder="Write your message here..." required></textarea>
+                            </div>
+                            
+                            <button type="submit" class="submit-btn" id="submitBtn">
+                                <span>Send Message</span>
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                            
+                            <p class="form-note">
+                                <i class="fas fa-lock"></i>
+                                Your information is safe with us
+                            </p>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- === SECTION 5: OUR JOURNEY (horizontal card) === -->
+        <section class="content-section story-section">
+            <div class="story-wrapper">
+                <div class="story-content">
+                    <span class="section-badge">Our Journey</span>
+                    <h2>The <span class="highlight">Shree Ram Tea</span> Story</h2>
+                    
+                    <div class="story-text">
+                        <p>
+                            <strong>Shree Ram Food & Beverage's</strong> was founded in 2020 by <strong>Sandip Singh</strong> with a simple vision: to bring the finest organic teas from Indian gardens to your cup. What started as a small passion project during her engineering days at <strong>knit Engineering College</strong> has now grown into a trusted brand loved by thousands.
+                        </p>
+                        <p>
+                            Today, we work directly with certified organic farmers across Karnataka and Assam, ensuring fair trade practices and the highest quality standards. Every leaf is handpicked, carefully processed, and packed with love to preserve its natural aroma and health benefits.
+                        </p>
+                    </div>
+                    
+                    <div class="certification-badges">
+                        <span class="cert-badge"><i class="fas fa-certificate"></i> FSSAI Certified</span>
+                        <span class="cert-badge"><i class="fas fa-leaf"></i> Organic India</span>
+                        <span class="cert-badge"><i class="fas fa-trophy"></i> ISO 22000</span>
+                        <span class="cert-badge"><i class="fas fa-globe"></i> Fair Trade</span>
+                    </div>
+                </div>
+                
+                <div class="story-visual">
+                    <div class="tea-facts">
+                        <div class="fact">
+                            <span class="fact-number">50+</span>
+                            <span class="fact-label">Tea Varieties</span>
+                        </div>
+                        <div class="fact">
+                            <span class="fact-number">100%</span>
+                            <span class="fact-label">Organic</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- JavaScript (AJAX handler) -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Active link highlight
+            const currentPath = window.location.pathname;
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                const href = link.getAttribute('href');
+                if (href && (currentPath.includes('/about') || href === '/about')) {
+                    link.classList.add('active');
+                }
+            });
+
+            // Contact Form Handler with AJAX
+            const contactForm = document.getElementById('contactForm');
+            if (contactForm) {
+                contactForm.addEventListener('submit', async function(e) {
+                    e.preventDefault();
+                    
+                    // Show loading state
+                    const submitBtn = document.getElementById('submitBtn');
+                    const originalText = submitBtn.innerHTML;
+                    submitBtn.innerHTML = '<span>Sending...</span> <i class="fas fa-spinner fa-spin"></i>';
+                    submitBtn.disabled = true;
+                    submitBtn.classList.add('loading');
+                    
+                    // Get form data
+                    const formData = new FormData(contactForm);
+                    
+                    try {
+                        // Send AJAX request
+                        const response = await fetch('/contact/send-message', {
+                            method: 'POST',
+                            body: formData
+                        });
+                        
+                        const result = await response.text();
+                        
+                        if (result.includes('✅')) {
+                            showToast('Message sent successfully! We\'ll get back to you soon.', 'success');
+                            contactForm.reset();
+                        } else {
+                            showToast('Failed to send message. Please try again.', 'error');
+                        }
+                    } catch (error) {
+                        console.error('Error:', error);
+                        showToast('Network error. Please try again.', 'error');
+                    } finally {
+                        // Reset button
+                        submitBtn.innerHTML = originalText;
+                        submitBtn.disabled = false;
+                        submitBtn.classList.remove('loading');
+                    }
+                });
+            }
+        });
+
+        // Toast notification function
+        function showToast(message, type = 'info', duration = 3000) {
+            const container = document.getElementById('toastContainer');
+            if (!container) return;
+            
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            
+            const icon = {
+                'success': 'fa-check-circle',
+                'error': 'fa-exclamation-circle',
+                'warning': 'fa-exclamation-triangle',
+                'info': 'fa-info-circle'
+            }[type] || 'fa-info-circle';
+            
+            toast.innerHTML = `
+                <i class="fas ${icon}"></i>
+                <span class="toast-message">${message}</span>
+                <button class="toast-close" onclick="this.parentElement.remove()">
+                    <i class="fas fa-times"></i>
+                </button>
+            `;
+            
+            container.appendChild(toast);
+            
+            setTimeout(() => {
+                if (toast.parentElement) {
+                    toast.remove();
+                }
+            }, duration);
+        }
+    </script>
+
+</body>
+</html>
